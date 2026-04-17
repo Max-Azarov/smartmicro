@@ -1,0 +1,26 @@
+{
+   "format_version_major"  : 1,
+   "format_version_minor"  : 0,
+   "format_version_patch"  : 0,
+   "name"         : "tm_top_level_fsm_status",
+   "section"      : 2201,
+   "comment"      : "Software Information",
+   "status"       : [
+      {
+         "id"        : 0,
+         "name"      : "operation_mode",
+         "comment"   : "Current operation mode (0=error, 1=execution, 2=configuration)",
+         "access"    : "r",
+         "public"    : true,
+         "type"      : "u32"
+      },
+      {
+         "id"        : 1,
+         "name"      : "recording_software",
+         "comment"   : "True if current software is recording (0=false, 1=true)",
+         "access"    : "r",
+         "public"    : true,
+         "type"      : "u8"
+      }
+   ]
+}

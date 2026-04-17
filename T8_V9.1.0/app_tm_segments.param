@@ -1,0 +1,41 @@
+{
+   "format_version_major"  : 1,
+   "format_version_minor"  : 0,
+   "format_version_patch"  : 0,
+   "name"         : "app_tm_zone_segments",
+   "section"      : 3019,
+   "comment"      : "statistic zone segment parameters",
+  "dimensions"   : [
+  {
+    "name"      : "MAX_NOF_ZONE_SEGMENTS",
+    "elements"  : 128,
+    "comment"   : "total number of zone segments"
+  }
+   ],
+   "parameters"   : [
+      {
+         "id"        : 0,
+         "name"      : "pos_x",
+         "type"      : "f32",
+         "access"    : "rw",
+         "comment"   : "x position [m] for the zone segment.",
+         "save"      : true,
+         "public"    : false,
+         "min"       : -1000,
+         "max"       : 1000,
+         "default"   : 30
+      },
+      {
+         "id"        : 1,
+         "name"      : "pos_y",
+         "type"      : "f32",
+         "access"    : "rw",
+         "comment"   : "y start position [m] for the zone segment.",
+         "save"      : true,
+         "public"    : false,
+         "min"       : -1000,
+         "max"       : 1000,
+         "default"   : 0
+      }
+   ]
+}

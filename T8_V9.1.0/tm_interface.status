@@ -1,0 +1,298 @@
+{
+   "format_version_major"  : 1,
+   "format_version_minor"  : 0,
+   "format_version_patch"  : 0,
+   "name"         : "tm_interface_status",
+   "section"      : 2003,
+   "comment"      : "customer status section",
+   "status"       : [
+      {
+         "id"        : 0,
+         "name"      : "tm_interface_version_major",
+         "type"      : "i32",
+         "access"    : "r",
+         "comment"   : "TM interface version major. Increased, if new version is not totally backward compatible.",
+         "public"    : true
+      },
+      {
+         "id"        : 1,
+         "name"      : "tm_interface_version_minor",
+         "type"      : "i32",
+         "access"    : "r",
+         "comment"   : "TM interface version minor. Increased, if parameters or statuses are changed or added. The new version is still backward compatible.",
+         "public"    : true
+      },
+      {
+         "id"        : 2,
+         "name"      : "sw_generation",
+         "comment"   : "TM Software Version generation",
+         "access"    : "r",
+         "public"    : true,
+         "type"      : "u16"
+      },
+      {
+         "id"        : 3,
+         "name"      : "sw_version_major",
+         "comment"   : "TM Software Version major",
+         "access"    : "r",
+         "public"    : true,
+         "type"      : "u16"
+      },
+      {
+         "id"        : 4,
+         "name"      : "sw_version_minor",
+         "comment"   : "TM Software Version minor",
+         "access"    : "r",
+         "public"    : true,
+         "type"      : "u16"
+      },
+      {
+         "id"        : 5,
+         "name"      : "sw_version_patch",
+         "comment"   : "TM Software Version patch",
+         "access"    : "r",
+         "public"    : true,
+         "type"      : "u16"
+      },
+      {
+         "id"        : 6,
+         "name"      : "customer_id",
+         "comment"   : "Customer Identifier",
+         "access"    : "r",
+         "public"    : true,
+         "type"      : "u16"
+      },
+      {
+         "id"        : 7,
+         "name"      : "antenna_type",
+         "comment"   : "antenna type",
+         "access"    : "r",
+         "public"    : true,
+         "type"      : "u16"
+      },
+      {
+         "id"        : 8,
+         "name"      : "config_code",
+         "comment"   : "configuration code",
+         "access"    : "r",
+         "public"    : true,
+         "type"      : "u16"
+      },
+      {
+         "id"        : 9,
+         "name"      : "product_serial",
+         "comment"   : "32Bit product id serial",
+         "access"    : "r",
+         "public"    : true,
+         "type"      : "u32"
+      },
+      {
+         "id"        : 10,
+         "name"      : "product_gen",
+         "comment"   : "product generation",
+         "access"    : "r",
+         "public"    : true,
+         "type"      : "u32"
+      },      
+      {
+         "id"        : 11,
+         "name"      : "product_mod_high",
+         "comment"   : "product modification high",
+         "access"    : "r",
+         "public"    : true,
+         "type"      : "u32"
+      },  
+      {
+         "id"        : 12,
+         "name"      : "product_mod_low",
+         "comment"   : "product modification low",
+         "access"    : "r",
+         "public"    : true,
+         "type"      : "u32"
+      },
+      {
+         "id"        : 13,
+         "name"      : "product_rev",
+         "comment"   : "product revision",
+         "access"    : "r",
+         "public"    : true,
+         "type"      : "u32"
+      },
+      {
+         "id"        : 14,
+         "name"      : "tm_v_major",
+         "type"      : "i32",
+         "access"    : "r",
+         "comment"   : "Major version of the app_tm module",
+         "public"    : true
+      },
+      {
+         "id"        : 15,
+         "name"      : "tm_v_minor",
+         "type"      : "i32",
+         "access"    : "r",
+         "comment"   : "Minor version of the app_tm module",
+         "public"    : true
+      },
+      {
+         "id"        : 16,
+         "name"      : "tm_v_patch",
+         "type"      : "i32",
+         "access"    : "r",
+         "comment"   : "Patch version of the app_tm module",
+         "public"    : true
+      },
+      {
+         "id"        : 17,
+         "name"      : "tm_build_stage",
+         "type"      : "u8",
+         "access"    : "r",
+         "comment"   : "Build stage of the app_tm module as ASCII code of the corresponding character: 85='U' (untested), 84='T' (test), 67='C' (release candidate), 82='R' (release)",
+         "public"    : true
+      },
+      {
+         "id"        : 18,
+         "name"      : "tm_variant",
+         "type"      : "u8",
+         "access"    : "r",
+         "comment"   : "Variant of the app_tm module",
+         "public"    : true
+      },
+      {
+         "id"        : 20,
+         "name"      : "systime_low_dword",
+         "type"      : "u32",
+         "access"    : "r",
+         "comment"   : "time since the system timer was started in micro seconds (low dword)",
+         "public"    : true
+      },
+      {
+         "id"        : 21,
+         "name"      : "systime_high_dword",
+         "type"      : "u32",
+         "access"    : "r",
+         "comment"   : "time since the system timer was started in micro seconds (high dword)",
+         "public"    : true
+      },
+      {
+         "id"        : 22,
+         "name"      : "parameter_check_valid",
+         "type"      : "u8",
+         "access"    : "r",
+         "comment"   : "parameter settings for radar control are valid (=1) or not (=0) ",
+         "public"    : true
+      },
+      {
+         "id"        : 23,
+         "name"      : "acc_roll_angle_low_pass",
+         "comment"   : "accelerometer angle of roll, 0 = accelerometer not calibrated",
+         "access"    : "r",
+         "public"    : true,
+         "type"      : "f32"
+      },    
+      {
+         "id"        : 24,
+         "name"      : "acc_pitch_angle_low_pass",
+         "comment"   : "accelerometer angle of pitch, 0 = accelerometer not calibrated",
+         "access"    : "r",
+         "public"    : true,
+         "type"      : "f32"
+      },
+      {
+         "id"        : 25,
+         "name"      : "acc_calib_status",
+         "comment"   : "accelerometer indication if calibration is complete",
+         "access"    : "r",
+         "public"    : true,
+         "type"      : "u32"
+      },
+      {
+         "id"        : 26,
+         "name"      : "rfe_temperature",
+         "comment"   : "Radar frontend temperature in Kelvin, 0 = temperature not available.",
+         "access"    : "r",
+         "public"    : true,
+         "type"      : "u16"
+      },
+      {
+         "id"        : 27,
+         "name"      : "tx_power",
+         "type"      : "f32",
+         "access"    : "r",
+         "comment"   : "set tx power",
+         "public"    : true
+      },
+      {
+         "id"        : 30,
+         "name"      : "nof_tracking_classes",
+         "type"      : "u8",
+         "access"    : "r",
+         "comment"   : "number of tracking classes",
+         "public"    : true
+      },
+      {
+         "id"        : 31,
+         "name"      : "region_code",
+         "type"      : "u16",
+         "access"    : "r",
+         "comment"   : "region code: 0=EU, 1=CN, 2=US, 3=TR, 5= CA",
+         "public"    : true
+      },
+	  {
+         "id"        : 32,
+         "name"      : "tm_application",
+         "type"      : "u8",
+         "access"    : "r",
+         "comment"   : "application : 0=IS, 1=HW, 2=SE, 3=RL ",
+         "public"    : true
+      },
+      {
+         "id"        : 50,
+         "name"      : "crc32_val",
+         "comment"   : "32 bit crc check value",
+         "access"    : "r",
+         "public"    : true,
+         "type"      : "u32"
+      },      
+      {
+         "id"        : 51,
+         "name"      : "crc_calc_done",
+         "comment"   : "flag to indicate if crc calculation is done",
+         "access"    : "r",
+         "public"    : true,
+         "type"      : "u32"
+      },
+      {
+         "id"        : 60,
+         "name"      : "detect_orientation_fault_elevation",
+         "comment"   : "deviation in pitch compared to reference value",
+         "access"    : "r",
+         "public"    : true,
+         "type"      : "i16"
+      },    
+      {
+         "id"        : 61,
+         "name"      : "detect_orientation_fault_roll",
+         "comment"   : "deviation in roll compared to reference value",
+         "access"    : "r",
+         "public"    : true,
+         "type"      : "i16"
+      },
+      {
+         "id"        : 62,
+         "name"      : "orientation_fault_elevation_deviation",
+         "comment"   : "deviation in pitch compared to reference value [deg]",
+         "access"    : "r",
+         "public"    : true,
+         "type"      : "f32"
+      },    
+      {
+         "id"        : 63,
+         "name"      : "orientation_fault_roll_deviation",
+         "comment"   : "deviation in roll compared to reference value [deg]",
+         "access"    : "r",
+         "public"    : true,
+         "type"      : "f32"
+      }
+   ]
+}

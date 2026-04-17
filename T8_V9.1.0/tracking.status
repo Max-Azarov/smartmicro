@@ -1,0 +1,50 @@
+{
+   "format_version_major"  : 1,
+   "format_version_minor"  : 0,
+   "format_version_patch"  : 0,
+   "name"         : "tracking",
+   "section"      : 3044,
+   "comment"      : "Status of the tracking module.",
+   "status"       : [
+      {
+         "id"        : 0,
+         "name"      : "v_major",
+         "type"      : "i32",
+         "access"    : "r",
+         "comment"   : "Major version of the tracking (TRK) module",
+         "public"    : true
+      },
+      {
+         "id"        : 1,
+         "name"      : "v_minor",
+         "type"      : "i32",
+         "access"    : "r",
+         "comment"   : "Minor version of the tracking (TRK) module",
+         "public"    : true
+      },
+      {
+         "id"        : 2,
+         "name"      : "v_patch",
+         "type"      : "i32",
+         "access"    : "r",
+         "comment"   : "Patch version of the tracking (TRK) module",
+         "public"    : true
+      },
+      {
+         "id"        : 3,
+         "name"      : "build_stage",
+         "type"      : "u8",
+         "access"    : "r",
+         "comment"   : "Build stage of the tracking (TRK) module as ASCII code of the corresponding character: 85='U' (untested), 84='T' (test), 67='C' (release candidate), 82='R' (release)",
+         "public"    : true
+      },
+      {
+         "id"        : 4,
+         "name"      : "variant",
+         "type"      : "u8",
+         "access"    : "r",
+         "comment"   : "Variant of the tracking (TRK) module",
+         "public"    : true
+      }
+   ]
+}

@@ -1,0 +1,172 @@
+{
+   "format_version_major"  : 1,
+   "format_version_minor"  : 0,
+   "format_version_patch"  : 0,
+   "name"         : "tr_hypo_hold",
+   "section"      : 249,
+   "comment"      : "Parameters of the tracking hypo hold module.",
+   "parameters"   : [
+      {
+         "id"        : 0,
+         "name"      : "max_hold_time",
+         "type"      : "f32",
+         "access"    : "rw",
+         "comment"   : "Time how long a track is held before it is deleted [s]",
+         "public"    : true,
+         "default"   : 180
+      },
+      {
+         "id"        : 1,
+         "name"      : "max_wait_cycles_after_predecessor_started",
+         "type"      : "i32",
+         "access"    : "rw",
+         "comment"   : "Number of cycles [1], in which a held track waits after the predecessor starts, before its deleted, >= 0 : the held successor of the deleted track is set to 'wait for hits' (so that the other successors held possibly will be gradually deleted), <  0 : all held successors of the deleted track are also deleted. If the entire mechanism is to be deactivated, the parameter must be for example set to 30000, (this value is not reached before f_max_hold_time leads to the deletion).",
+         "public"    : true,
+         "default"   : 30000
+      },
+      {
+         "id"        : 3,
+         "name"      : "hold_speed_stop_update",
+         "type"      : "f32",
+         "access"    : "rw",
+         "comment"   : "speed limit, below which no sequential update of the speed for a held track is calculated [m/s]",
+         "public"    : true,
+         "default"   : 0.01
+      },
+      {
+         "id"        : 4,
+         "name"      : "max_start_from_hold",
+         "type"      : "i32",
+         "access"    : "rw",
+         "comment"   : "after this number of cycles, the start process is considered to be complete, default value for TR_TRACK::i16_start_from_hold [1]",
+         "public"    : true,
+         "default"   : 20
+      },
+      {
+         "id"        : 5,
+         "name"      : "max_dist_long",
+         "type"      : "f32",
+         "access"    : "rw",
+         "comment"   : "max. permittet distance in the direction of travel between two tracks waiting in a row, up to which the front track is not run over [m]",
+         "public"    : true,
+         "default"   : 3.0
+      },
+      {
+         "id"        : 6,
+         "name"      : "max_dist_lat",
+         "type"      : "f32",
+         "access"    : "rw",
+         "comment"   : "max. permittet distance transverse to the direction of travel between two tracks waiting in a row, up to which the front track is not run over [m]",
+         "public"    : true,
+         "default"   : 2.0
+      },
+      {
+         "id"        : 7,
+         "name"      : "min_age_for_hold",
+         "type"      : "u32",
+         "access"    : "rw",
+         "comment"   : "minimum cycle age [1], from which the track can stop",
+         "public"    : true,
+         "default"   : 35
+      },
+      {
+         "id"        : 8,
+         "name"      : "control",
+         "type"      : "u32",
+         "access"    : "rw",
+         "comment"   : "control flags, bit field: 0x001: held tracks gets the status suspended, 0x002: track with the undefined class can hold, 0x004: track with the class 0 can hold, 0x008: track with the class 1 can hold, 0x010: track with the class 2 can hold, 0x020: track with the class 3 can hold, 0x040: track with the class 4 can hold, 0x080: track with the class 5 can hold, 0x100: target with opposed speed direction can be associated to a held track",
+         "public"    : true,
+         "default"   : 62
+      },
+      {
+         "id"        : 9,
+         "name"      : "min_max_speed_for_hold",
+         "type"      : "f32",
+         "access"    : "rw",
+         "comment"   : "minimum speed [m/s] that a track must have had before it can stop",
+         "public"    : true,
+         "default"   : 1.6
+      },
+      {
+         "id"        : 10,
+         "name"      : "min_distance_for_new_hold",
+         "type"      : "f32",
+         "access"    : "rw",
+         "comment"   : "minimum range [m], a track must have driven, so that a 'new hold cycle' can be initiated",
+         "public"    : true,
+         "default"   : 3.0
+      },
+      {
+         "id"        : 11,
+         "name"      : "guard_width",
+         "type"      : "f32",
+         "access"    : "rw",
+         "comment"   : "width of the protection zone behind the stop line [m]",
+         "public"    : true,
+         "default"   : 5.0
+      },
+      {
+         "id"        : 12,
+         "name"      : "hold_heading_difference_stop_update",
+         "type"      : "f32",
+         "access"    : "rw",
+         "comment"   : "deviation of heading from its average, below which no sequential update of the heading for a held track is calculated [rad]",
+         "public"    : true,
+         "default"   : 0.017453292
+      },
+      {
+         "id"        : 13,
+         "name"      : "min_mileage_for_hold",
+         "type"      : "f32",
+         "access"    : "rw",
+         "comment"   : "minimum distance traveled from which a track can held",
+         "public"    : true,
+         "default"   : 5.0
+      },
+      {
+         "id"        : 14,
+         "name"      : "hold_speed_behind_held_track",
+         "type"      : "f32",
+         "access"    : "rw",
+         "comment"   : "speed limit, below a track is classified as held, if it is behind a held track [m/s]",
+         "public"    : true,
+         "default"   : 3.0
+      },
+      {
+         "id"        : 15,
+         "name"      : "hold_dist_behind_held_track",
+         "type"      : "f32",
+         "access"    : "rw",
+         "comment"   : "max. distance to the held predecessor for changed holding conditions [m]",
+         "public"    : true,
+         "default"   : 10.0
+      },
+      {
+         "id"        : 16,
+         "name"      : "hold_deceleration",
+         "type"      : "f32",
+         "access"    : "rw",
+         "comment"   : "braking deceleration when a track is stopping [m/s2]",
+         "public"    : true,
+         "default"   : 2.0
+      },
+      {
+         "id"        : 17,
+         "name"      : "max_wait_cycles_after_follower_started",
+         "type"      : "i32",
+         "access"    : "rw",
+         "comment"   : "Number of cycles [1], in which a held track is waiting for hits after its successor has started, before it is deleted, >= 0 : the held predecessor of the deleted track is set to 'wait for hits' (so that the other predecessors held possibly will be gradually deleted), <  0 : all held predecessors of the deleted track are also deleted. If the entire mechanism is to be deactivated, the parameter must be for example set to 30000, (this value is not reached before f_max_hold_time leads to the deletion).",
+         "public"    : true,
+         "default"   : 30000
+      },
+      {
+         "id"        : 18,
+         "name"      : "track_cosphi_to_hold",
+         "type"      : "f32",
+         "access"    : "rw",
+         "comment"   : "angle range in which the track is seen from the side, in which it should not held in order to prevent blocking turns",
+         "public"    : true,
+         "default"   : 0.99862951
+      }
+   ]
+}

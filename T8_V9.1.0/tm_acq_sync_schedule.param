@@ -1,0 +1,35 @@
+{
+   "format_version_major"  : 1,
+   "format_version_minor"  : 0,
+   "format_version_patch"  : 0,
+   "name"         : "tm_acq_sync_schedule",
+   "section"      : 2024,
+   "comment"      : "Acquisistion Sync TimeslotBased Parameters for Timeslot Scheduling",
+   "dimensions"   : [
+      {
+         "name"      : "max_nof_configured_timeslots",
+         "elements"  : 8,
+         "comment"   : "Maximal number of configured timeslots."
+      }     
+   ],
+   "parameters"   : [
+      {
+         "id"      : 0,
+         "name"    : "timeslot_config",
+         "type"    : "u32",
+         "default" :  [0,0,0,0,0,0,0,0],
+         "comment" : "Array contains all configured timeslots, the corresponding waveform config index is configured with parameter ID 1.",
+         "access"  : "rw",
+         "save"    : true
+      },
+      {
+         "id"      : 1,
+         "name"    : "waveform_config",
+         "type"    : "u32",
+         "default" :  [0,0,0,0,0,0,0,0],
+         "comment" : "Array contains all configured waveform index, the corresponding timeslot index is configured with parameter ID 0.",
+         "access"  : "rw",
+         "save"    : true
+      }
+   ]
+}

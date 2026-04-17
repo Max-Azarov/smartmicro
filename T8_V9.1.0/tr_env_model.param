@@ -1,0 +1,22 @@
+{
+   "format_version_major"  : 1,
+   "format_version_minor"  : 0,
+   "format_version_patch"  : 0,
+   "name"         : "tr_env_model",
+   "section"      : 3073,
+   "comment"      : "TR_ENVIRONMENTAL_MODEL parameters",
+   "parameters"   : [
+      {
+         "id"        : 0,
+         "name"      : "spline_extensions_active",
+         "type"      : "u32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "[1] activate(1)/deactivate(0) spline extensions",
+         "public"    : true,
+         "min"       : 0,
+         "max"       : 1,
+         "default"   : 1
+      }
+   ]
+}

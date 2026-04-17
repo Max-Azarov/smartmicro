@@ -1,0 +1,40 @@
+{
+   "format_version_major"  : 1,
+   "format_version_minor"  : 0,
+   "format_version_patch"  : 0,
+   "name"         : "tm_sync_master_config",
+   "section"      : 2021 ,
+   "comment"      : "sync master configuration parameters",
+   "parameters"   : [
+      {
+         "id"      : 1,
+         "name"    : "update_interval",
+         "type"    : "u32",
+         "min"     : 1,
+         "max"     : 604800,
+         "default" : 5,
+         "comment" : "Synchronization update interval [s].",
+         "access"  : "rw"
+      },
+      {
+         "id"      : 2,
+         "name"    : "com_base",
+         "type"    : "u8",
+         "min"     : 0,
+         "max"     : 1,
+         "default" : 0,
+         "comment" : "messages format: 0= can_based, 1= port_based.",
+         "access"  : "rw"
+      },
+      {
+         "id"      : 3,
+         "name"    : "sync_interface",
+         "type"    : "u8",
+         "min"     : 0,
+         "max"     : 2,
+         "default" : 0,
+         "comment" : "the used interface for can_based sync messages: 0= rs485, 1= can, 2= ethernet .",
+         "access"  : "rw"
+      }
+   ]
+}

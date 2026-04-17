@@ -1,0 +1,50 @@
+{
+   "format_version_major"  : 1,
+   "format_version_minor"  : 0,
+   "format_version_patch"  : 0,
+   "name"         : "tr_env_spline_status",
+   "section"      : 306,
+   "comment"      : "Status of environmental module.",
+   "status"       : [
+      {
+         "id"        : 0,
+         "name"      : "spline_version",
+         "type"      : "u32",
+         "access"    : "r",
+         "comment"   : "version number for the spline parameter and spline status",
+         "public"    : true
+      },
+      {
+         "id"        : 1,
+         "name"      : "max_nof_splines",
+         "type"      : "u32",
+         "access"    : "r",
+         "comment"   : "max number of possible splines",
+         "public"    : true
+      },
+      {
+         "id"        : 2,
+         "name"      : "max_nof_ctrl_points",
+         "type"      : "u32",
+         "access"    : "r",
+         "comment"   : "max number of possible control points for each spline",
+         "public"    : true
+      },
+      {
+         "id"        : 3,
+         "name"      : "nof_valid_splines",
+         "type"      : "u32",
+         "access"    : "r",
+         "comment"   : "number of valid splines",
+         "public"    : true
+      },
+      {
+         "id"        : 4,
+         "name"      : "spline_0_31_status",
+         "type"      : "u32",
+         "access"    : "r",
+         "comment"   : "splines status of the splines 0 - 31, bit field: 0=invalid, 1=valid",
+         "public"    : true
+      }
+   ]
+}

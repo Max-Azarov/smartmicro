@@ -1,0 +1,234 @@
+{
+   "format_version_major"  : 1,
+   "format_version_minor"  : 0,
+   "format_version_patch"  : 0,
+   "name"         : "tr_base",
+   "section"      : 201,
+   "comment"      : "TR_BASE parameters",
+   "parameters"   : [
+      {
+         "id"        : 0,
+         "name"      : "tr_base_active",
+         "type"      : "u32",
+         "access"    : "rw",
+         "comment"   : "control flags, bit field: 0x01: multiple reflexion between sensor - target, 0x02: multiple reflexion between sensor - surrounding - target, 0x04 : multiple reflexion between sensor - truck - stationary target, 0x08U : ignore RFMR modus multiple reflexion targets",
+         "public"    : true,
+         "default"   : 15
+      },
+      {
+         "id"        : 1,
+         "name"      : "nof_mr",
+         "type"      : "u32",
+         "access"    : "rw",
+         "comment"   : "number of multiple reflexions for seraching, 2,3,4,... reflexion",
+         "public"    : true,
+         "default"   : 1
+      },
+      {
+         "id"        : 2,
+         "name"      : "mr_min_range",
+         "type"      : "f32",
+         "access"    : "rw",
+         "comment"   : "min range [m] for multiple reflexion searching",
+         "public"    : true,
+         "min"       : 0,
+         "default"   : 0
+      },
+      {
+         "id"        : 3,
+         "name"      : "mr_max_range",
+         "type"      : "f32",
+         "access"    : "rw",
+         "comment"   : "max range [m] for multiple reflexion searching",
+         "public"    : true,
+         "min"       : 0,
+         "default"   : 8
+      },
+      {
+         "id"        : 4,
+         "name"      : "mr_range_factor",
+         "type"      : "f32",
+         "access"    : "rw",
+         "comment"   : "range resolution factor [1] for the gate of multiple reflexions",
+         "public"    : true,
+         "default"   : 0.5
+      },
+      {
+         "id"        : 5,
+         "name"      : "mr_speed_factor",
+         "type"      : "f32",
+         "access"    : "rw",
+         "comment"   : "speed resolution factor [1] for the gate of multiple reflexions",
+         "public"    : true,
+         "default"   : 0.5
+      },
+      {
+         "id"        : 6,
+         "name"      : "mr_action",
+         "type"      : "u32",
+         "access"    : "rw",
+         "comment"   : "control flags for the usage of multiple reflexion targets, bit field: 0x01: mr target can init new track, 0x02: mr target do not associate to tracks",
+         "public"    : true,
+         "default"   : 0
+      },
+      {
+         "id"        : 7,
+         "name"      : "expected_hitpoint_height",
+         "type"      : "f32",
+         "access"    : "rw",
+         "comment"   : "expected hitpoint height [m]",
+         "public"    : true,
+         "default"   : 1
+      },
+      {
+         "id"        : 8,
+         "name"      : "min_rcs_for_readytoinit_in_gate",
+         "type"      : "f32",
+         "access"    : "rw",
+         "comment"   : "min RCS [sqm] for the flag 'bu1_is_ready_to_init_tracks', if the target is in a rough gate of a track",
+         "public"    : true,
+         "min"       : 0,
+         "default"   : 2
+      },
+      {
+         "id"        : 9,
+         "name"      : "min_rcs_for_readytoinit_out_gate_high_fa",
+         "type"      : "f32",
+         "access"    : "rw",
+         "comment"   : "min RCS [sqm] for the flag 'bu1_is_ready_to_init_tracks', if the target is not in a rough gate of a tracks and has a high PFA",
+         "public"    : true,
+         "min"       : 0,
+         "default"   : 7
+      },
+      {
+         "id"        : 10,
+         "name"      : "min_rcs_for_direct_init",
+         "type"      : "f32",
+         "access"    : "rw",
+         "comment"   : "min RCS [sqm] for direct initialization of a new track, if this target is associated to a track but not the best matching target",
+         "public"    : true,
+         "min"       : 0,
+         "default"   : 15
+      },
+      {
+         "id"        : 11,
+         "name"      : "min_rcs_for_readytoinit",
+         "type"      : "f32",
+         "access"    : "rw",
+         "comment"   : "min RCS [sqm] for initialization of a new track",
+         "public"    : true,
+         "min"       : 0,
+         "default"   : 0.0
+      },
+      {
+         "id"        : 13,
+         "name"      : "env_reflection_threshold_1",
+         "type"      : "f32",
+         "access"    : "rw",
+         "comment"   : "factor threshold 1 for multiple reflexion identification [1]",
+         "public"    : true,
+         "default"   : 0.1
+      },
+      {
+         "id"        : 14,
+         "name"      : "env_reflection_threshold_2",
+         "type"      : "f32",
+         "access"    : "rw",
+         "comment"   : "factor threshold 2 for multiple reflexion identification [1]",
+         "public"    : true,
+         "default"   : 1.2
+      },
+      {
+         "id"        : 15,
+         "name"      : "env_reflection_threshold_3",
+         "type"      : "f32",
+         "access"    : "rw",
+         "comment"   : "factor threshold 3 for multiple reflexion identification [1]",
+         "public"    : true,
+         "default"   : 1.2
+      },
+      {
+         "id"        : 16,
+         "name"      : "tr_version",
+         "type"      : "u32",
+         "access"    : "r",
+         "comment"   : "tracking version number [1]",
+         "public"    : true,
+         "default"   : 1
+      },
+      {
+         "id"        : 17,
+         "name"      : "execute_tracking",
+         "type"      : "u32",
+         "access"    : "rw",
+         "comment"   : "execute tracking [1]",
+         "min"       : 0,
+         "max"       : 1,
+         "public"    : true,
+         "default"   : 1
+      },
+      {
+         "id"        : 18,
+         "name"      : "reflection_dv_threshold",
+         "type"      : "f32",
+         "access"    : "rw",
+         "comment"   : "speed difference threshold [m/s] for multiple reflexion",
+         "public"    : true,
+         "default"   : 0.4
+      },
+      {
+         "id"        : 19,
+         "name"      : "ignore_multi_reflect_tgts",
+         "type"      : "u32",
+         "access"    : "rw",
+         "comment"   : "ignore multiple reflexion target otherwise just forbid initialization [1]",
+         "public"    : true,
+         "default"   : 0
+      },
+      {
+         "id"        : 20,
+         "name"      : "min_speed_for_multi_reflection",
+         "type"      : "f32",
+         "access"    : "rw",
+         "comment"   : "min speed threshold [m/s] for multiple reflexion",
+         "public"    : true,
+         "default"   : 5
+      },
+      {
+         "id"        : 21,
+         "name"      : "max_radial_speed_stationary_detection",
+         "type"      : "f32",
+         "access"    : "rw",
+         "comment"   : "maximum speed in [m/s] a detection is allowed to have to be regarded as stationary - statonary detections are not used in the tracking",
+         "public"    : true,
+         "default"   : 0.1
+      },
+      {
+         "id"        : 22,
+         "name"      : "min_rcs_potential_ext_reflection",
+         "type"      : "f32",
+         "access"    : "rw",
+         "comment"   : "Minimum RCS for target to be potential reflection of extended object [sqm]",
+         "public"    : true,
+         "default"   : 50.0
+      },
+      {
+         "id"        : 23,
+         "name"      : "min_rfft_potential_ext_reflection",
+         "type"      : "f32",
+         "access"    : "rw",
+         "comment"   : "Minimum rfft peakwidth for target to be potential reflection of extended object [1]",
+         "public"    : true,
+         "default"   : 3.0
+      },
+      {
+         "id"        : 24,
+         "name"      : "min_vfft_potential_ext_reflection",
+         "type"      : "f32",
+         "access"    : "rw",
+         "comment"   : "Minimum vfft peakwidth for target to be potential reflection of extended object [1]",
+         "public"    : true,
+         "default"   : 2.5
+      }
+   ]
+}

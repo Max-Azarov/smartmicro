@@ -1,0 +1,218 @@
+{
+   "format_version_major"  : 1,
+   "format_version_minor"  : 0,
+   "format_version_patch"  : 0,
+   "name"         : "behavior_model",
+   "section"      : 99,
+   "comment"      : "Parameter of the Behavior Model.",
+   "parameters"   : [
+      {
+         "id"        : 0,
+         "name"      : "active",
+         "type"      : "u32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "de-/activate behavior model [1]",
+         "public"    : true,
+         "min"       : 0,
+         "max"       : 1,
+         "default"   : 1
+      },
+      {
+         "id"        : 1,
+         "name"      : "drone_check_interval",
+         "type"      : "u32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "number of cycles the behavior of a drone will be checked",
+         "public"    : true,
+         "min"       : 0,
+         "default"   : 4
+      },
+      {
+         "id"        : 2,
+         "name"      : "track_check_interval",
+         "type"      : "u32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "number of cycles the behavior of a track will be checked",
+         "public"    : true,
+         "min"       : 0,
+         "default"   : 2
+      },
+      {
+         "id"        : 3,
+         "name"      : "max_dist_to_become_drone",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "[m] max distance for track to become a drone. Value is valid for sensor coordinate system.",
+         "public"    : true,
+         "default"   : 100.0
+      },
+      {
+         "id"        : 4,
+         "name"      : "max_dist_drone",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "[m] max Distance for a drone to become active",
+         "public"    : true,
+         "default"   : 120.0
+      },
+      {
+         "id"        : 5,
+         "name"      : "max_dist_to_spline",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "[m] maximum distance between track and spline to switch from track to drone",
+         "public"    : true,
+         "default"   : 3.0
+      },
+      {
+         "id"        : 6,
+         "name"      : "min_spline_radius_for_drone_init",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "[m] min circle radius, a track may be transfered to a drone. Drones could only be initialised for greater radius.",
+         "public"    : true,
+         "default"   : 20.0
+      },
+      {
+         "id"        : 7,
+         "name"      : "use_stopline",
+         "type"      : "u32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "[1] 0-Off/1-On, consider the stopbar to activate determined behavior",
+         "public"    : true,
+         "min"       : 0,
+         "max"       : 1,
+         "default"   : 0
+      },
+      {
+         "id"        : 8,
+         "name"      : "min_mileage_for_drone",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "[m] min mileage",
+         "public"    : true,
+         "default"   : 10
+      },
+      {
+         "id"        : 9,
+         "name"      : "min_speed_for_drone",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "[m/s] min speed",
+         "public"    : true,
+         "default"   : 3
+      },
+      {
+         "id"        : 10,
+         "name"      : "min_age_for_drone",
+         "type"      : "u32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "[1] min cycle age",
+         "public"    : true,
+         "min"       : 0,
+         "default"   : 40
+      },
+      {
+         "id"        : 11,
+         "name"      : "min_speed_for_beh_spline",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "[m/s] min speed of a track, it can be lead along a spline as a drone",
+         "public"    : true,
+         "default"   : 7.0
+      },
+      {
+         "id"        : 12,
+         "name"      : "min_dist_to_start_follower",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "[m] min distance between ahead track and held drone. Below this distance, the drone stopps.",
+         "public"    : true,
+         "default"   : 6.0
+      },
+      {
+         "id"        : 13,
+         "name"      : "timediff_for_follower",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "[s] time between two following vehicles, the acceleration of the follower is calculated",
+         "public"    : true,
+         "min"       : 0,
+         "default"   : 1.0
+      },
+      {
+         "id"        : 14,
+         "name"      : "max_acc_for_follower",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "[m/s2] max acceleration for a following vehicle",
+         "public"    : true,
+         "default"   : 6.0
+      },
+      {
+         "id"        : 15,
+         "name"      : "max_hold_time",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "[s] max time to hold a track, before it get deleted",
+         "public"    : true,
+         "default"   : 180.0
+      },
+      {
+         "id"        : 16,
+         "name"      : "active_models_bitfield",
+         "type"      : "u32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "[1] bitfield for activated models",
+         "public"    : true,
+         "default"   : 25
+      },
+      {
+         "id"        : 17,
+         "name"      : "stop_obj_in_fov_r_offset",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "[m] Occlusion culling stopping vehicle: distance to calc the detection probability, relating track position (towards edge) ",
+         "public"    : true,
+         "default"   : 6
+      },
+      {
+         "id"        : 18,
+         "name"      : "drone_in_fov_el_corr",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "[rad] Occlusion culling drone: Elevationreduction of drone",
+         "public"    : true,
+         "default"   : 0
+      },
+      {
+         "id"        : 19,
+         "name"      : "activate_strict_hold_conditions",
+         "type"      : "u32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "By default, holding should be possible everywhere, more restrictive settings can be optionally switched on (visibility check, stop line estimation)",
+         "public"    : true,
+         "default"   : 0
+      }
+   ]
+}

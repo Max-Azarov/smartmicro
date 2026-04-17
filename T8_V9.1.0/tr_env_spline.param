@@ -1,0 +1,99 @@
+{
+   "format_version_major"  : 1,
+   "format_version_minor"  : 0,
+   "format_version_patch"  : 0,
+   "name"         : "tr_env_spline",
+   "section"      : 302,
+   "comment"      : "Settings of the B-splines.",
+   "dimensions"   : [
+      {
+         "name"      : "MAX_NOF_BSPLINES",
+         "elements"  : 22,
+         "comment"   : "[1] max number of B-splines, shall never exceed 32"
+      }
+   ],
+   "parameters"   : [
+      {
+         "id"        : 0,
+         "name"      : "predecessor1",
+         "type"      : "u16",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "[1] predecessor 1",
+         "public"    : true,
+         "min"       : 0,
+         "max"       : 9999,
+         "default"   : 9999
+      },
+      {
+         "id"        : 1,
+         "name"      : "predecessor2",
+         "type"      : "u16",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "[1] predecessor 2",
+         "public"    : true,
+         "min"       : 0,
+         "max"       : 9999,
+         "default"   : 9999
+      },
+      {
+         "id"        : 2,
+         "name"      : "successor1",
+         "type"      : "u16",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "[1] successor 1",
+         "public"    : true,
+         "min"       : 0,
+         "max"       : 9999,
+         "default"   : 9999
+      },
+      {
+         "id"        : 3,
+         "name"      : "successor2",
+         "type"      : "u16",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "[1] successor 2",
+         "public"    : true,
+         "min"       : 0,
+         "max"       : 9999,
+         "default"   : 9999
+      },
+      {
+         "id"        : 4,
+         "name"      : "bidirectional_spline",
+         "type"      : "u16",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "[1] flag bidirectional spline",
+         "public"    : true,
+         "min"       : 0,
+         "max"       : 1,
+         "default"   : 1
+      },
+      {
+         "id"        : 5,
+         "name"      : "cycle_spline",
+         "type"      : "u16",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "[1] flag bicycle spline",
+         "public"    : true,
+         "min"       : 0,
+         "max"       : 1,
+         "default"   : 0
+      },
+      {
+         "id"        : 6,
+         "name"      : "spline_width_cm",
+         "type"      : "u16",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "[cm] width of the spline",
+         "public"    : true,
+         "default"   : 350
+      }
+   ]
+}

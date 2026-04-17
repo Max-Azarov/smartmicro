@@ -1,0 +1,242 @@
+{
+   "format_version_major"  : 1,
+   "format_version_minor"  : 0,
+   "format_version_patch"  : 0,
+   "name"         : "tr_object_list",
+   "section"      : 218,
+   "comment"      : "Parameters for managing the object list.",
+   "parameters"   : [
+      {
+         "id"        : 0,
+         "name"      : "control",
+         "type"      : "u32",
+         "access"    : "rw",
+         "comment"   : "Control flags [1] for the object list, bit field, handles see group_TR_OBJ_LIST_control",
+         "public"    : true,
+         "default"   : 35
+      },
+      {
+         "id"        : 6,
+         "name"      : "convert_classes_into_vehicle_length",
+         "type"      : "u32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "Switch, whether the length of the vehicle track is encoded according to the class or whether it remains the 'original' length",
+         "public"    : true,
+         "max"       : 2,
+         "default"   : 2
+      },
+      {
+         "id"        : 7,
+         "name"      : "convert_inv_holdtime_into_vehicle_length",
+         "type"      : "u32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "Switch whether the elapsed hold time until deletion is encoded into the length of the vehicle track or whether it remains the 'original' length",
+         "public"    : true,
+         "max"       : 1,
+         "default"   : 0
+      },
+      {
+         "id"        : 8,
+         "name"      : "simulation_mode",
+         "type"      : "u32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "[1] 0: no object simulation, 1: object simulation on lanes, 2: object simulation on splines",
+         "public"    : true,
+         "max"       : 2,
+         "default"   : 0
+      },
+      {
+         "id"        : 9,
+         "name"      : "sim_nof_lanes",
+         "type"      : "u32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "[1] number of lanes for lane simulation mode",
+         "public"    : true,
+         "max"       : 64,
+         "default"   : 4
+      },
+      {
+         "id"        : 10,
+         "name"      : "sim_objects_per_lane",
+         "type"      : "u32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "[1] number of simulated object per lane/spline",
+         "public"    : true,
+         "max"       : 64,
+         "default"   : 5
+      },
+      {
+         "id"        : 11,
+         "name"      : "sim_obj_speed_lane0",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "[m/s] speed of simulated objects on lane/spline 0, >0: in spline direction, <0: in opposite spline direction",
+         "public"    : true,
+         "default"   : 10
+      },
+      {
+         "id"        : 12,
+         "name"      : "sim_obj_speed_lane1",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "[m/s] speed of simulated objects on lane/spline 1, >0: in spline direction, <0: in opposite spline direction",
+         "public"    : true,
+         "default"   : 20
+      },
+      {
+         "id"        : 13,
+         "name"      : "sim_obj_speed_lane2",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "[m/s] speed of simulated objects on lane/spline 2, >0: in spline direction, <0: in opposite spline direction",
+         "public"    : true,
+         "default"   : 25
+      },
+      {
+         "id"        : 14,
+         "name"      : "sim_obj_speed_lane3",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "[m/s] speed of simulated objects on lane/spline 3, >0: in spline direction, <0: in opposite spline direction",
+         "public"    : true,
+         "default"   : 30
+      },
+      {
+         "id"        : 15,
+         "name"      : "sim_obj_speed_lane4",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "[m/s] speed of simulated objects on lane/spline 4, >0: in spline direction, <0: in opposite spline direction",
+         "public"    : true,
+         "default"   : 30
+      },
+      {
+         "id"        : 16,
+         "name"      : "sim_obj_speed_lane5",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "[m/s] speed of simulated objects on lane/spline 5, >0: in spline direction, <0: in opposite spline direction",
+         "public"    : true,
+         "default"   : 25
+      },
+      {
+         "id"        : 17,
+         "name"      : "sim_obj_speed_lane6",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "[m/s] speed of simulated objects on lane/spline 6, >0: in spline direction, <0: in opposite spline direction",
+         "public"    : true,
+         "default"   : 20
+      },
+      {
+         "id"        : 18,
+         "name"      : "sim_obj_speed_lane7_",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "[m/s] speed of simulated objects on lane/spline 7-..., >0: in spline direction, <0: in opposite spline direction",
+         "public"    : true,
+         "default"   : 10
+      },
+      {
+         "id"        : 19,
+         "name"      : "sim_obj_class_lane0",
+         "type"      : "u32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "[1] class of simulated object on lane/spline 0",
+         "public"    : true,
+         "max"       : 8,
+         "default"   : 8
+      },
+      {
+         "id"        : 20,
+         "name"      : "sim_obj_class_lane1",
+         "type"      : "u32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "[1] class of simulated object on lane/spline 1",
+         "public"    : true,
+         "max"       : 8,
+         "default"   : 4
+      },
+      {
+         "id"        : 21,
+         "name"      : "sim_obj_class_lane2",
+         "type"      : "u32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "[1] class of simulated object on lane/spline 2",
+         "public"    : true,
+         "max"       : 8,
+         "default"   : 4
+      },
+      {
+         "id"        : 22,
+         "name"      : "sim_obj_class_lane3",
+         "type"      : "u32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "[1] class of simulated object on lane/spline 3",
+         "public"    : true,
+         "max"       : 8,
+         "default"   : 8
+      },
+      {
+         "id"        : 23,
+         "name"      : "sim_obj_class_lane4",
+         "type"      : "u32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "[1] class of simulated object on lane/spline 4",
+         "public"    : true,
+         "max"       : 8,
+         "default"   : 4
+      },
+      {
+         "id"        : 24,
+         "name"      : "sim_obj_class_lane5",
+         "type"      : "u32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "[1] class of simulated object on lane/spline 5",
+         "public"    : true,
+         "max"       : 8,
+         "default"   : 4
+      },
+      {
+         "id"        : 25,
+         "name"      : "sim_obj_class_lane6",
+         "type"      : "u32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "[1] class of simulated object on lane/spline 6",
+         "public"    : true,
+         "max"       : 8,
+         "default"   : 4
+      },
+      {
+         "id"        : 26,
+         "name"      : "sim_obj_class_lane7_",
+         "type"      : "u32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "[1] class of simulated object on lane/spline 7-...",
+         "public"    : true,
+         "max"       : 8,
+         "default"   : 4
+      }
+   ]
+}

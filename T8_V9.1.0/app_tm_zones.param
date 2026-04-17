@@ -1,0 +1,268 @@
+{
+   "format_version_major"  : 1,
+   "format_version_minor"  : 0,
+   "format_version_patch"  : 0,
+   "name"         : "app_tm_zones",
+   "section"      : 3018,
+   "comment"      : "statistic zone parameters",
+  "dimensions"   : [
+  {
+	 "name"      : "MAX_NOF_ZONES",
+	 "elements"  : 32,
+	 "comment"   : "total number of zone segments"
+  }
+   ],
+   "parameters"   : [
+      {
+         "id"        : 0,
+         "name"      : "used_segments",
+         "type"      : "u8",
+         "access"    : "rw",
+         "comment"   : "number of used segments for the used zone",
+         "save"      : true,
+         "public"    : false,
+         "min"       : 2,
+         "max"       : 192,
+         "default"   : 2
+      },
+	  {
+         "id"        : 1,
+         "name"      : "trigger_application",
+         "type"      : "u8",
+         "access"    : "rw",
+         "comment"   : "used trigger application, bit-coded",
+         "save"      : true,
+         "public"    : false,
+         "min"       : 0,
+         "max"       : 255,
+         "default"   : 1
+      },
+	  	  	 {
+         "id"        : 2,
+         "name"      : "relay_assignment",
+         "type"      : "u8",
+         "access"    : "rw",
+         "comment"   : "defines which relay ## should be used for zone ## ",
+         "save"      : true,
+         "public"    : false,
+         "min"       : 0,
+         "max"       : 255,
+         "default"   : 0
+      },
+	  	  	  {
+         "id"        : 3,
+         "name"      : "trigger_flags",
+         "type"      : "u8",
+         "access"    : "rw",
+         "comment"   : "defines additional trigger flags ",
+         "save"      : true,
+         "public"    : false,
+         "min"       : 0,
+         "max"       : 255,
+         "default"   : 0
+      } ,
+      {
+         "id"        : 4,
+         "name"      : "zone_width",
+         "type"      : "f32",
+         "access"    : "rw",
+         "comment"   : "width [m] for the used measuring zone.",
+         "save"      : true,
+         "public"    : false,
+         "min"       : 0,
+         "max"       : 1000,
+         "default"   : 4
+		},
+		{
+         "id"        : 5,
+         "name"      : "eta_x_point",
+         "type"      : "f32",
+         "access"    : "rw",
+         "comment"   : "ETA range offset [m] for the used measuring zone.",
+         "save"      : true,
+         "public"    : false,
+         "min"       : -1000,
+         "max"       : 1000,
+         "default"   : 0
+		},
+				{
+         "id"        : 6,
+         "name"      : "eta_y_point",
+         "type"      : "f32",
+         "access"    : "rw",
+         "comment"   : "ETA range offset [m] for the used measuring zone.",
+         "save"      : true,
+         "public"    : false,
+         "min"       : -1000,
+         "max"       : 1000,
+         "default"   : 0
+		},
+				{
+         "id"        : 7,
+         "name"      : "time_min_offset",
+         "type"      : "f32",
+         "access"    : "rw",
+         "comment"   : " min. time [s] offset for ETA calculation.",
+         "save"      : true,
+         "public"    : false,
+         "min"       : 0,
+         "max"       : 1000,
+         "default"   : 0
+		},
+				{
+         "id"        : 8,
+         "name"      : "time_max_offset",
+         "type"      : "f32",
+         "access"    : "rw",
+         "comment"   : " max. time [s] offset for ETA calculation.",
+         "save"      : true,
+         "public"    : false,
+         "min"       : 0,
+         "max"       : 1000,
+         "default"   : 0
+		},
+			  				{
+         "id"        : 9,
+         "name"      : "speed_min_offset",
+         "type"      : "f32",
+         "access"    : "rw",
+         "comment"   : " min. speed [m/s] for speed trigger.",
+         "save"      : true,
+         "public"    : false,
+         "min"       : 0,
+         "max"       : 90,
+         "default"   : 0
+		},
+	   {
+         "id"        : 10,
+         "name"      : "speed_max_offset",
+         "type"      : "f32",
+         "access"    : "rw",
+         "comment"   : " max. speed [m/s] for speed trigger.",
+         "save"      : true,
+         "public"    : false,
+         "min"       : 0,
+         "max"       : 90,
+         "default"   : 90
+		},
+	  {
+         "id"        : 11,
+         "name"      : "used_trigger_classes",
+         "type"      : "u16",
+         "access"    : "rw",
+         "comment"   : "used classes for zone ##",
+         "save"      : true,
+         "public"    : false,
+         "min"       : 0,
+         "default"   : 479
+      },
+	  	  {
+         "id"        : 12,
+         "name"      : "used_statistics_classes",
+         "type"      : "u16",
+         "access"    : "rw",
+         "comment"   : "used classes for zone ##",
+         "save"      : true,
+         "public"    : false,
+         "min"       : 0,
+         "default"   : 479
+      },
+	  {
+         "id"        : 13,
+         "name"      : "statistics_features",
+         "type"      : "u8",
+         "access"    : "rw",
+         "comment"   : "active statistics features, bit-coded",
+         "save"      : true,
+         "public"    : false,
+         "min"       : 0,
+         "max"       : 255,
+         "default"   : 255
+      },
+
+	    {
+         "id"        : 14,
+         "name"      : "trigger_type",
+         "type"      : "u8",
+         "access"    : "rw",
+         "comment"   : "trigger type: 0 == default presence trigger; 1 == single pulse trigger",
+         "save"      : true,
+         "public"    : false,
+         "min"       : 0,
+         "max"       : 255,
+         "default"   : 0
+      },
+	  	    {
+         "id"        : 15,
+         "name"      : "pulse_duration",
+         "type"      : "u16",
+         "access"    : "rw",
+         "comment"   : "pulse duration in [ms]",
+         "save"      : true,
+         "public"    : false,
+         "min"       : 0,
+         "max"       : 32767,
+         "default"   : 0
+      },
+	  {
+         "id"        : 16,
+         "name"      : "trigger_extension",
+         "type"      : "u16",
+         "access"    : "rw",
+         "comment"   : "trigger extension in [ms]",
+         "save"      : true,
+         "public"    : false,
+         "min"       : 0,
+         "max"       : 32767,
+         "default"   : 0
+      },
+	  {
+         "id"        : 17,
+         "name"      : "trigger_delay",
+         "type"      : "u16",
+         "access"    : "rw",
+         "comment"   : "trigger delay in [ms]",
+         "save"      : true,
+         "public"    : false,
+         "min"       : 0,
+         "max"       : 32767,
+         "default"   : 0
+      },
+	  {
+         "id"        : 18,
+         "name"      : "min_mileage",
+         "type"      : "f32",
+         "access"    : "rw",
+         "comment"   : "minimum mileage [m] for wrong direction trigger",
+         "save"      : true,
+         "public"    : false,
+         "min"       : 0,
+         "max"       : 500,
+         "default"   : 10
+      },
+	  {
+         "id"        : 19,
+         "name"      : "max_heading",
+         "type"      : "f32",
+         "access"    : "rw",
+         "comment"   : "max. tolerable heading between zone position and object ",
+         "save"      : true,
+         "public"    : false,
+         "min"       : 0,
+         "max"       : 360,
+         "default"   : 90
+      },
+	  {
+         "id"        : 20,
+         "name"      : "queueMinTriggerBorder",
+         "type"      : "f32",
+         "access"    : "rw",
+         "comment"   : "queue min trigger border ",
+         "save"      : true,
+         "public"    : false,
+         "min"       : 0.0,
+         "max"       : 255.0,
+         "default"   : 30.0
+      }
+   ]
+}

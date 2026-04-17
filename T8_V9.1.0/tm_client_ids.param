@@ -1,0 +1,107 @@
+{
+   "format_version_major"  : 1,
+   "format_version_minor"  : 0,
+   "format_version_patch"  : 0,
+   "name"                  : "tm_client_ids",
+   "section"               : 2025,
+   "comment"               : "Destination Client IDs for each TM port",
+   "dimensions"            : [
+      {
+         "name"      : "TM_MAX_NOF_CLIENT_IDS",
+         "elements"  : 3,
+         "comment"   : "max number of client ids"
+      }
+   ],
+   "parameters"   : [
+      {
+         "id"        : 0,
+         "name"      : "target_list_client_id",
+         "type"      : "u32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "destination client ids for tm target list port",
+         "public"    : true,
+         "default"   : [16777217,2768240641,0]
+      },
+      {
+         "id"        : 1,
+         "name"      : "object_list_client_id",
+         "type"      : "u32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "destination client ids for tm object list port",
+         "public"    : true,
+         "default"   : [16777217,2768240641,0]
+      },
+      {
+         "id"        : 2,
+         "name"      : "trigger_list_client_id",
+         "type"      : "u32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "destination client ids for tm trigger list port",
+         "public"    : true,
+         "default"   : [16777217,2768240641,0]
+      },
+      {
+         "id"        : 3,
+         "name"      : "statistics_list_client_id",
+         "type"      : "u32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "destination client ids for tm statistics list port",
+         "public"    : true,
+         "default"   : [16777217,2768240641,0]
+      },
+      {
+         "id"        : 4,
+         "name"      : "pvr_list_client_id",
+         "type"      : "u32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "destination client ids for tm pvr list port",
+         "public"    : true,
+         "default"   : [16777217,2768240641,0]
+      },
+      {
+         "id"        : 5,
+         "name"      : "queue_list_client_id",
+         "type"      : "u32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "destination client ids for tm queue length port",
+         "public"    : true,
+         "default"   : [16777217,2768240641,0]
+      },
+      {
+         "id"        : 6,
+         "name"      : "diagnostics_list_client_id",
+         "type"      : "u32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "destination client ids for diagnostics port",
+         "public"    : true,
+         "default"   : [16777217,2768240641,0]
+      },
+      {
+         "id"        : 9,
+         "name"      : "tracking_control_client_id",
+         "type"      : "u32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "destination client ids for tracking control port",
+         "public"    : true,
+         "default"   : [16777217,0,0]
+      },
+      {
+         "id"        : 10,
+         "name"      : "peak_feature_list_client_id",
+         "type"      : "u32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "destination client ids for peak feature list port",
+         "public"    : true,
+         "default"   : [16777217,0,0]
+      }
+   ]
+}

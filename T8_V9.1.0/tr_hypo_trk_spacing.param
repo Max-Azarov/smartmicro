@@ -1,0 +1,244 @@
+{
+   "format_version_major"  : 1,
+   "format_version_minor"  : 0,
+   "format_version_patch"  : 0,
+   "name"         : "tr_hypo_trk_spacing",
+   "section"      : 246,
+   "comment"      : "Parameters of the tracking hypo track spacing module.",
+   "parameters"   : [
+      {
+         "id"        : 0,
+         "name"      : "control",
+         "type"      : "u32",
+         "access"    : "rw",
+         "comment"   : "control flags, bit field: 0x001: HTS active for point tracks, 0x002: HTS active for vehicle tracks, 0x004: HTS active for guardrail tracks, 0x008: HTS active for ego vehicle, 0x010: delete uncertain track at intersection with ego vehicle, 0x020: always ignore oncoming, 0x040: always delete held tracks, 0x080: always move oncoming, 0x100: always move crossing, 0x200: always move same direction, 0x400: always delete similar speed serial, 0x800: always delete leading track in turns",
+         "public"    : true,
+         "default"   : 2146
+      },
+      {
+         "id"        : 1,
+         "name"      : "pt_sens_width_offset",
+         "type"      : "f32",
+         "access"    : "rw",
+         "comment"   : "width offset of sensitivity range of point tracks for checking for contact between tracks [m]",
+         "public"    : true,
+         "default"   : 0.25
+      },
+      {
+         "id"        : 2,
+         "name"      : "pt_sens_length_min",
+         "type"      : "f32",
+         "access"    : "rw",
+         "comment"   : "minimum length of sensitivity range of point tracks for testing for contact between tracks [m]",
+         "public"    : true,
+         "default"   : 0.25
+      },
+      {
+         "id"        : 3,
+         "name"      : "pt_sens_length_max",
+         "type"      : "f32",
+         "access"    : "rw",
+         "comment"   : "maximum length of sensitivity range of point tracks for testing for contact between tracks [m]",
+         "public"    : true,
+         "default"   : 0.5
+      },
+      {
+         "id"        : 4,
+         "name"      : "vt_sens_width_offset",
+         "type"      : "f32",
+         "access"    : "rw",
+         "comment"   : "width offset of sensitivity range of vehicle tracks for checking for contact between tracks [m]",
+         "public"    : true,
+         "default"   : 0.4
+      },
+      {
+         "id"        : 5,
+         "name"      : "vt_sens_length_min",
+         "type"      : "f32",
+         "access"    : "rw",
+         "comment"   : "minimum length of sensitivity range of vehicle tracks for testing for contact between tracks [m]",
+         "public"    : true,
+         "default"   : 0.3
+      },
+      {
+         "id"        : 6,
+         "name"      : "vt_sens_length_max",
+         "type"      : "f32",
+         "access"    : "rw",
+         "comment"   : "maximum length of sensitivity range of vehicle tracks for testing for contact between tracks [m]",
+         "public"    : true,
+         "default"   : 3.5
+      },
+      {
+         "id"        : 7,
+         "name"      : "gt_sens_width",
+         "type"      : "f32",
+         "access"    : "rw",
+         "comment"   : "width of sensitivity range of guardrail tracks for testing for contact between tracks [m]",
+         "public"    : true,
+         "default"   : 0.1
+      },
+      {
+         "id"        : 8,
+         "name"      : "hold_speed",
+         "type"      : "f32",
+         "access"    : "rw",
+         "comment"   : "tracks with lower speed are considered as held and remain unchanged [m/s]",
+         "public"    : true,
+         "default"   : 3.0
+      },
+      {
+         "id"        : 9,
+         "name"      : "min_length",
+         "type"      : "f32",
+         "access"    : "rw",
+         "comment"   : "check for overrun: 'length' of a point track [m]",
+         "public"    : true,
+         "default"   : 0.1
+      },
+      {
+         "id"        : 10,
+         "name"      : "min_width",
+         "type"      : "f32",
+         "access"    : "rw",
+         "comment"   : "check for overrun: 'width' of a point track [m]",
+         "public"    : true,
+         "default"   : 0.1
+      },
+      {
+         "id"        : 11,
+         "name"      : "overlap_factor_length",
+         "type"      : "f32",
+         "access"    : "rw",
+         "comment"   : "weighting factor for the overrun limit in longitudinal direction [1]",
+         "public"    : true,
+         "default"   : 0.9
+      },
+      {
+         "id"        : 12,
+         "name"      : "overlap_factor_width",
+         "type"      : "f32",
+         "access"    : "rw",
+         "comment"   : "weighting factor for the overrun limit in transverse direction [1]",
+         "public"    : true,
+         "default"   : 0.9
+      },
+      {
+         "id"        : 13,
+         "name"      : "min_innovation",
+         "type"      : "f32",
+         "access"    : "rw",
+         "comment"   : "minimum for innovation, so that the sequential update for moving a track is calculated [m]",
+         "public"    : true,
+         "default"   : 0.1
+      },
+      {
+         "id"        : 14,
+         "name"      : "max_innovation",
+         "type"      : "f32",
+         "access"    : "rw",
+         "comment"   : "maximum for innovation, so that the sequential update for moving a track is calculated [m]",
+         "public"    : true,
+         "default"   : 3.0
+      },
+      {
+         "id"        : 15,
+         "name"      : "heading_diff_crossing",
+         "type"      : "f32",
+         "access"    : "rw",
+         "comment"   : "Difference in heading for deciding whether the two tracks are on collision course, starting from 90° [1]",
+         "public"    : true,
+         "default"   : 1.04719758
+      },
+      {
+         "id"        : 16,
+         "name"      : "heading_diff_oncoming",
+         "type"      : "f32",
+         "access"    : "rw",
+         "comment"   : "Difference in heading for deciding whether the two tracks approach each other [1]",
+         "public"    : true,
+         "default"   : 2.61799383
+      },
+      {
+         "id"        : 17,
+         "name"      : "speed_diff",
+         "type"      : "f32",
+         "access"    : "rw",
+         "comment"   : "Speed difference to merge two tracks [m/s]",
+         "public"    : true,
+         "default"   : 0.5
+      },
+      {
+         "id"        : 18,
+         "name"      : "min_variance",
+         "type"      : "f32",
+         "access"    : "rw",
+         "comment"   : "Min. variance for the sequential update of the position [qm]",
+         "public"    : true,
+         "default"   : 0.5
+      },
+      {
+         "id"        : 19,
+         "name"      : "variance_factor",
+         "type"      : "f32",
+         "access"    : "rw",
+         "comment"   : "Factor for weighting the variance",
+         "public"    : true,
+         "default"   : 0.5
+      },
+      {
+         "id"        : 20,
+         "name"      : "speed_for_max_sens_area",
+         "type"      : "f32",
+         "access"    : "rw",
+         "comment"   : "from this speed on the max. sensitivity range is assumed [m/s]",
+         "public"    : true,
+         "default"   : 33.3
+      },
+      {
+         "id"        : 22,
+         "name"      : "ego_vehicle_front_pos_x",
+         "type"      : "f32",
+         "access"    : "rw",
+         "comment"   : "x-coordinate [m] of 'centre of the front of the ego-vehicle' (sensitivity range)",
+         "public"    : true,
+         "default"   : 0.0
+      },
+      {
+         "id"        : 23,
+         "name"      : "ego_vehicle_front_pos_y",
+         "type"      : "f32",
+         "access"    : "rw",
+         "comment"   : "y-coordinate [m] of 'centre of the front of the ego-vehicle' (sensitivity range)",
+         "public"    : true,
+         "default"   : 0.0
+      },
+      {
+         "id"        : 24,
+         "name"      : "ego_vehicle_length",
+         "type"      : "f32",
+         "access"    : "rw",
+         "comment"   : "Length [m] of ego-vehicle (sensitivity range)",
+         "public"    : true,
+         "default"   : 5.0
+      },
+      {
+         "id"        : 25,
+         "name"      : "ego_vehicle_width",
+         "type"      : "f32",
+         "access"    : "rw",
+         "comment"   : "Width [m] of ego-vehicle (sensitivity range)",
+         "public"    : true,
+         "default"   : 2.0
+      },
+      {
+         "id"        : 26,
+         "name"      : "min_speed_for_delete_other_tracks",
+         "type"      : "f32",
+         "access"    : "rw",
+         "comment"   : "Minimum speed [m/s] from which a track is considered as 'fast' and may delete other tracks by driving over them",
+         "public"    : true,
+         "default"   : 8.3
+      }
+   ]
+}

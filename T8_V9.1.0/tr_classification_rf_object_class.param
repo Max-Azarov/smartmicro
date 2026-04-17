@@ -1,0 +1,142 @@
+{
+   "format_version_major"  : 1,
+   "format_version_minor"  : 0,
+   "format_version_patch"  : 0,
+   "name"         : "tr_classification_rf_object_class",
+   "section"      : 3050,
+   "comment"      : "Parameters of the classification by RF.",
+   "parameters"   : [
+      {
+         "id"        : 0,
+         "name"      : "bias_class_bicycle",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "bias [1] for class bicycle",
+         "public"    : true,
+         "min"       : 0,
+         "max"       : 100,
+         "default"   : 1
+      },
+      {
+         "id"        : 1,
+         "name"      : "bias_class_bike",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "bias [1] for class bike",
+         "public"    : true,
+         "min"       : 0,
+         "max"       : 100,
+         "default"   : 1
+      },
+      {
+         "id"        : 2,
+         "name"      : "bias_class_car",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "bias [1] for class car",
+         "public"    : true,
+         "min"       : 0,
+         "max"       : 100,
+         "default"   : 1
+      },
+      {
+         "id"        : 3,
+         "name"      : "bias_class_delivery",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "bias [1] for class delivery",
+         "public"    : true,
+         "min"       : 0,
+         "max"       : 100,
+         "default"   : 1
+      },
+      {
+         "id"        : 4,
+         "name"      : "bias_class_pedestrian",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "bias [1] for class pedestrian",
+         "public"    : true,
+         "min"       : 0,
+         "max"       : 100,
+         "default"   : 1
+      },
+      {
+         "id"        : 5,
+         "name"      : "bias_class_truck_long",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "bias [1] for class truck long",
+         "public"    : true,
+         "min"       : 0,
+         "max"       : 100,
+         "default"   : 1
+      },
+      {
+         "id"        : 6,
+         "name"      : "bias_class_truck_short",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "bias [1] for class truck short",
+         "public"    : true,
+         "min"       : 0,
+         "max"       : 100,
+         "default"   : 1
+      },
+      {
+         "id"        : 7,
+         "name"      : "bias_class_7",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "bias [1] for class 7",
+         "public"    : true,
+         "min"       : 0,
+         "max"       : 100,
+         "default"   : 1
+      },
+      {
+         "id"        : 8,
+         "name"      : "bias_class_8",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "bias [1] for class 8",
+         "public"    : true,
+         "min"       : 0,
+         "max"       : 100,
+         "default"   : 1
+      },
+      {
+         "id"        : 9,
+         "name"      : "bias_class_9",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "bias [1] for class 9",
+         "public"    : true,
+         "min"       : 0,
+         "max"       : 100,
+         "default"   : 1
+      },
+      {
+         "id"        : 10,
+         "name"      : "class_restriction_bicycle_lane",
+         "type"      : "u32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "activate[1]/deactivate[0] class restriction on bicycle/pedestrian lanes [1]",
+         "public"    : true,
+         "min"       : 0,
+         "max"       : 1,
+         "default"   : 1
+      }
+   ]
+}

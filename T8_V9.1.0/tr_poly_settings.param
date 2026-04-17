@@ -1,0 +1,119 @@
+{
+   "format_version_major"  : 1,
+   "format_version_minor"  : 0,
+   "format_version_patch"  : 0,
+   "name"         : "tr_poly_settings",
+   "section"      : 304,
+   "comment"      : "Settings of the polygons.",
+   "dimensions"   : [
+      {
+         "name"      : "MAX_NUMBER",
+         "elements"  : 16,
+         "comment"   : "max number of polygons"
+      }
+   ],
+   "parameters"   : [
+      {
+         "id"        : 0,
+         "name"      : "nof_lines",
+         "type"      : "u32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "number of lines, max. 8",
+         "public"    : true,
+         "min"       : 0,
+         "max"       : 8,
+         "default"   : [4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+      },
+      {
+         "id"        : 1,
+         "name"      : "priority",
+         "type"      : "u32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "priority of the polygon",
+         "public"    : true,
+         "default"   : [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16]
+      },
+      {
+         "id"        : 2,
+         "name"      : "vel_x_min",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "min speed limit [m/s] in x direction (relative or absolut speed depending on control flags)",
+         "public"    : true,
+         "default"   : [-100.0,-999.0,-999.0,-999.0,-999.0,-999.0,-999.0,-999.0,-999.0,-999.0,-999.0,-999.0,-999.0,-999.0,-999.0,-999.0]
+      },
+      {
+         "id"        : 3,
+         "name"      : "vel_x_max",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "max speed limit [m/s] in x direction (relative or absolut speed depending on control flags)",
+         "public"    : true,
+         "default"   : [100.0,999.0,999.0,999.0,999.0,999.0,999.0,999.0,999.0,999.0,999.0,999.0,999.0,999.0,999.0,999.0]
+      },
+      {
+         "id"        : 4,
+         "name"      : "vel_y_min",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "min speed limit [m/s] in y direction (relative or absolut speed depending on control flags)",
+         "public"    : true,
+         "default"   : [-100.0,-999.0,-999.0,-999.0,-999.0,-999.0,-999.0,-999.0,-999.0,-999.0,-999.0,-999.0,-999.0,-999.0,-999.0,-999.0]
+      },
+      {
+         "id"        : 5,
+         "name"      : "vel_y_max",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "max speed limit [m/s] in y direction (relative or absolut speed depending on control flags)",
+         "public"    : true,
+         "default"   : [100.0,999.0,999.0,999.0,999.0,999.0,999.0,999.0,999.0,999.0,999.0,999.0,999.0,999.0,999.0,999.0]
+      },
+      {
+         "id"        : 6,
+         "name"      : "control",
+         "type"      : "u32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "control flags, bit field: 0x000001: cross_traffic_polygon, 0x000002: relative_speed_limits",
+         "public"    : true,
+         "default"   : [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+      },
+      {
+         "id"        : 7,
+         "name"      : "usage_track_inside_speed_limit",
+         "type"      : "u32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "usage settings for tracks inside of the speed limits, bit field: 0x0000001: delete_tracks, 0x0000002: dont_transmit_tracks, 0x0000004: deactivate_tracks, 0x0000008: slow_moving_track, 0x0000010: can_hold, 0x0000020: use_apriori_heading_from_ego_lane_hist, 0x0000040: use_apriori_heading_from_hypo_axes, 0x0000080: use_apriori_heading_from_spline, 0x0000100: hypo_track_spacing_active, 0x0000200: hypo_blindspot_active, 0x0000400: show_vru_objects, 0x1000000: bsd_area",
+         "public"    : true,
+         "default"   : [400,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+      },
+      {
+         "id"        : 8,
+         "name"      : "usage_track_outside_speed_limit",
+         "type"      : "u32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "usage settigs for tracks outside of the speed limits, bit field: 0x0000001: delete_tracks, 0x0000002: dont_transmit_tracks, 0x0000004: deactivate_tracks, 0x0000008: slow_moving_track, 0x0000010: can_hold, 0x0000020: use_apriori_heading_from_ego_lane_hist, 0x0000040: use_apriori_heading_from_hypo_axes, 0x0000080: use_apriori_heading_from_spline, 0x0000100: hypo_track_spacing_active, 0x0000200: hypo_blindspot_active, 0x0000400: show_vru_objects,0x1000000: bsd_area",
+         "public"    : true,
+         "default"   : [405,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+      },
+      {
+         "id"        : 9,
+         "name"      : "usage_target",
+         "type"      : "u32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "usage settings for the targets, bit field: 0x00001: ignore_targets, 0x00002: dont_init_tracks, 0x00004: dont_associate_with_track, 0x00008: stat_tgt_can_init_track, 0x00010: hypo_0_inactive, 0x00020: hypo_1_inactive, 0x00040: hypo_2_inactive, 0x00080: hypo_3_inactive, 0x00100: no_init_tracks_hypo_axes, 0x00200: no_init_tracks_spline, 0x00400: stat_tgt_can_update_track, 0x00800: hypo_blindspot_special_tgts, 0x01000: use_for_bsd, 0x02000: init_tracks_radial",
+         "public"    : true,
+         "default"   : [480,456,456,456,456,456,456,456,456,456,456,456,456,456,456,456]
+      }
+   ]
+}

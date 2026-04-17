@@ -1,0 +1,55 @@
+{
+   "format_version_major"  : 1,
+   "format_version_minor"  : 0,
+   "format_version_patch"  : 0,
+   "name"         : "tr_filter_cv_rpv",
+   "section"      : 224,
+   "comment"      : "Settings of the filter constant velocity rpv.",
+   "parameters"   : [
+      {
+         "id"        : 0,
+         "name"      : "q_al",
+         "type"      : "f32",
+         "access"    : "rw",
+         "comment"   : "expected acceleration transversal",
+         "public"    : true,
+         "default"   : 2.83
+      },
+      {
+         "id"        : 1,
+         "name"      : "q_an",
+         "type"      : "f32",
+         "access"    : "rw",
+         "comment"   : "expected acceleration longitudinal",
+         "public"    : true,
+         "default"   : 1.0
+      },
+      {
+         "id"        : 2,
+         "name"      : "q_factor",
+         "type"      : "f32",
+         "access"    : "rw",
+         "comment"   : "Factor to modify the uncertainty of the position and decouple the dynamics of the heading estimation from the position estimation",
+         "public"    : true,
+         "default"   : 5.0
+      },
+      {
+         "id"        : 3,
+         "name"      : "settings",
+         "type"      : "u32",
+         "access"    : "rw",
+         "comment"   : "Bit field for filter settings, for handles see ref group_TR_FILTER_CV_RPV_PAR_settings",
+         "public"    : true,
+         "default"   : 0
+      },
+      {
+         "id"        : 4,
+         "name"      : "min_range_for_speed_influence",
+         "type"      : "f32",
+         "access"    : "rw",
+         "comment"   : "Minimum distance [m] from which the target speed may have an influence on the track",
+         "public"    : true,
+         "default"   : 0
+      }
+   ]
+}

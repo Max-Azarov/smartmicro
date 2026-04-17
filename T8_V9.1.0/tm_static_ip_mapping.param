@@ -1,0 +1,51 @@
+{
+   "format_version_major"  : 1,
+   "format_version_minor"  : 0,
+   "format_version_patch"  : 0,
+   "name"         : "tm_static_ip_mapping",
+   "section"      : 2026,
+   "comment"      : "This section allows the static ip address mapping to internal client ids for advanced data stream configurations.",
+   "shared"       : true,
+   "dimensions"   : [
+      {
+         "name"      : "static_ip_set",
+         "elements"  : 3,
+         "comment"   : "Array of Client IDs and the Ethernet Parameters"
+      }
+   ],
+   "parameters"   : [
+      {
+         "id"        : 0,
+         "name"      : "client_id",
+         "comment"   : "client id",
+         "access"    : "rw",
+         "public"    : true,
+         "type"      : "u32",
+         "save"      : true,
+         "min"       : 0,
+         "default"   : [2785017856,2785017857,2785017858]
+      },
+      {
+         "id"        : 1,
+         "name"      : "client_ip_address",
+         "comment"   : "client_ip_address id",
+         "access"    : "rw",
+         "public"    : true,
+         "type"      : "u32",
+         "save"      : true,
+         "min"       : 0,
+         "default"   : [3232238337,3232238338,3232238339]
+      },
+      {
+         "id"        : 2,
+         "name"      : "client_ip_port",
+         "comment"   : "client ip_port",
+         "access"    : "rw",
+         "public"    : true,
+         "save"      : true,
+         "type"      : "u16",
+         "min"       : 0,
+         "default"   : [60001,60001,60001]
+      }
+   ]
+}

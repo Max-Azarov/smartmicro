@@ -1,0 +1,27 @@
+{
+   "format_version_major"  : 1,
+   "format_version_minor"  : 0,
+   "format_version_patch"  : 0,
+   "name"         : "tm_sync_master_network",
+   "section"      : 2020,
+   "comment"      : "sync master parameters",
+   "dimensions"   : [
+      {
+         "name"     : "NOF_SYNC_SLAVES",
+         "elements" : 8,
+         "comment"  : "Number of synchronization slaves"
+      }
+   ],
+   "parameters"   : [
+      {
+         "id"      : 1,
+         "name"    : "time_sync_active",
+         "type"    : "u8",
+         "comment" : "Time sync for slave is active: 0=no, 1=yes",
+         "access"  : "rw",
+         "min"     : 0,
+         "max"     : 1,
+         "default" : [0,0,0,0,0,0,0,0]
+      }
+   ]
+}

@@ -1,0 +1,42 @@
+{
+   "format_version_major"  : 1,
+   "format_version_minor"  : 0,
+   "format_version_patch"  : 0,
+   "name"         : "tr_poly_gen_settings",
+   "section"      : 303,
+   "comment"      : "'General settings of the polygons.",
+   "parameters"   : [
+      {
+         "id"        : 0,
+         "name"      : "active_polygons",
+         "type"      : "u32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "bit field for active polygons, max. 65535 (16 Bit)",
+         "public"    : true,
+         "min"       : 0,
+         "max"       : 65535,
+         "default"   : 1
+      },
+      {
+         "id"        : 1,
+         "name"      : "usage_default_track",
+         "type"      : "u32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "usage settings for tracks outside of all polygons, bit field: 0x0000001: delete_tracks, 0x0000002: dont_transmit_tracks, 0x0000004: deactivate_tracks, 0x0000008: slow_moving_track, 0x0000010: can_hold, 0x0000020: use_apriori_heading_from_ego_lane_hist, 0x0000040: use_apriori_heading_from_hypo_axes, 0x0000080: use_apriori_heading_from_spline, 0x0000100: hypo_track_spacing_active, 0x0000200: hypo_blindspot_active, 0x1000000: bsd_area",
+         "public"    : true,
+         "default"   : 0
+      },
+      {
+         "id"        : 2,
+         "name"      : "usage_default_target",
+         "type"      : "u32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "usage settings for target outside of all polygons, bit field: 0x00001: ignore_targets, 0x00002: dont_init_tracks, 0x00004: dont_associate_with_track, 0x00008: stat_tgt_can_init_track, 0x00010: hypo_0_inactive, 0x00020: hypo_1_inactive, 0x00040: hypo_2_inactive, 0x00080: hypo_3_inactive, 0x00100: no_init_tracks_hypo_axes, 0x00200: no_init_tracks_spline, 0x00400: stat_tgt_can_update_track, 0x00800: hypo_blindspot_special_tgts, 0x01000: use_for_bsd, 0x02000: init_tracks_radial",
+         "public"    : true,
+         "default"   : 0
+      }
+   ]
+}

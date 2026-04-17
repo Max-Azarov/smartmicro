@@ -1,0 +1,900 @@
+{
+   "format_version_major"  : 1,
+   "format_version_minor"  : 0,
+   "format_version_patch"  : 0,
+   "name"         : "tr_track",
+   "section"      : 211,
+   "comment"      : "Parameters for the process control of tracking.",
+   "parameters"   : [
+      {
+         "id"        : 0,
+         "name"      : "control",
+         "type"      : "u32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Control track-building [1], bit field, handles see group_TR_TRACK_PAR_control",
+         "public"    : true,
+         "default"   : 2332640
+      },
+      {
+         "id"        : 1,
+         "name"      : "default_val_area_min_z",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Min. z value for the track validity range, default setting can still be changed by the application [m]",
+         "public"    : true,
+         "default"   : -10
+      },
+      {
+         "id"        : 2,
+         "name"      : "default_val_area_max_z",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Max. z value for the track validity range, default setting can still be changed by the application [m]",
+         "public"    : true,
+         "default"   : 10
+      },
+      {
+         "id"        : 3,
+         "name"      : "hypo_heading0",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Angle of the hypotheses [RAD]",
+         "public"    : true,
+         "default"   : 0
+      },
+      {
+         "id"        : 4,
+         "name"      : "hypo_heading1",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Angle of the hypotheses [RAD]",
+         "public"    : true,
+         "default"   : 1.57079633
+      },
+      {
+         "id"        : 5,
+         "name"      : "hypo_heading2",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Angle of the hypotheses [RAD]",
+         "public"    : true,
+         "default"   : 0
+      },
+      {
+         "id"        : 6,
+         "name"      : "hypo_heading3",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Angle of the hypotheses [RAD]",
+         "public"    : true,
+         "default"   : 0
+      },
+      {
+         "id"        : 7,
+         "name"      : "hypo_sigma_heading0",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Uncertainty of the hypotheses [Rad2]",
+         "public"    : true,
+         "default"   : 0.00761543494
+      },
+      {
+         "id"        : 8,
+         "name"      : "hypo_sigma_heading1",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Uncertainty of the hypotheses [Rad2]",
+         "public"    : true,
+         "default"   : 0.00761543494
+      },
+      {
+         "id"        : 9,
+         "name"      : "hypo_sigma_heading2",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Uncertainty of the hypotheses [Rad2]",
+         "public"    : true,
+         "default"   : 0.00761543494
+      },
+      {
+         "id"        : 10,
+         "name"      : "hypo_sigma_heading3",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Uncertainty of the hypotheses [Rad2]",
+         "public"    : true,
+         "default"   : 0.00761543494
+      },
+      {
+         "id"        : 11,
+         "name"      : "range_gate_factor",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Factor for the distance gate [1]",
+         "public"    : true,
+         "default"   : 2
+      },
+      {
+         "id"        : 12,
+         "name"      : "speed_gate_factor",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Speed gate factor for track age >= u32_min_age_for_usage [1]",
+         "public"    : true,
+         "default"   : 8
+      },
+      {
+         "id"        : 13,
+         "name"      : "track_transmit_unconfirmed_tracks",
+         "type"      : "u32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Bit field - Track type dependent flags that decide whether unconfirmed tracks should be sent. Bit 0 == ( 1 << POINT_TRACK ) : Point-Tracks; Bit 1 == ( 1 << VEHICLE_TRACK ) : Vehicle-Tracks; Bit 2 == ( 1 << GUARDRAIL_TRACK ) : Guardrail-Tracks",
+         "public"    : true,
+         "default"   : 0
+      },
+      {
+         "id"        : 14,
+         "name"      : "min_age_for_usage",
+         "type"      : "u32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Minimum age from which tracks 'can be used correctly' and are deleted when quality = 0 (no hits) [1]",
+         "public"    : true,
+         "default"   : 5
+      },
+      {
+         "id"        : 15,
+         "name"      : "nof_stat_pt_to_init",
+         "type"      : "u32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "max. number of stationary targets of a sensor, which may open new point tracks [1]",
+         "public"    : true,
+         "default"   : 0
+      },
+      {
+         "id"        : 16,
+         "name"      : "nof_mov_pt_to_init",
+         "type"      : "u32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "max. number of moving targets of a sensor, which may open new point tracks [1]",
+         "public"    : true,
+         "default"   : 0
+      },
+      {
+         "id"        : 17,
+         "name"      : "nof_stat_vt_to_init",
+         "type"      : "u32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "max. number of stationary targets of a sensor, which may open new vehicle tracks [1]",
+         "public"    : true,
+         "default"   : 0
+      },
+      {
+         "id"        : 18,
+         "name"      : "nof_mov_vt_to_init",
+         "type"      : "u32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "max. number of moving targets of a sensor, which may open new vehicle tracks [1]",
+         "public"    : true,
+         "default"   : 2
+      },
+      {
+         "id"        : 19,
+         "name"      : "nof_stat_contours_to_init",
+         "type"      : "u32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "max. number of stationary contours (e.g. guardrail) that may be opened in one cycle [1]",
+         "public"    : true,
+         "default"   : 0
+      },
+      {
+         "id"        : 20,
+         "name"      : "use_one_dummy_hypo_for_stat_trk_init",
+         "type"      : "u32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Use dummy hypothesis for stationary tracks, otherwise the normal hypotheses [1]",
+         "public"    : true,
+         "default"   : 1
+      },
+      {
+         "id"        : 21,
+         "name"      : "max_heading_inno",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "maximum angle change during an update [rad]",
+         "public"    : true,
+         "default"   : 0.12
+      },
+      {
+         "id"        : 22,
+         "name"      : "mileage_filter_value",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Alpha filter coefficient",
+         "public"    : true,
+         "default"   : 0.4
+      },
+      {
+         "id"        : 23,
+         "name"      : "mileage_ratio_threshold",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Threshold for mileage_quer/mileage_achse; Decides if movement of the last cycles is implausible",
+         "public"    : true,
+         "default"   : 2.0
+      },
+      {
+         "id"        : 24,
+         "name"      : "mileage_quer_threshold",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Threshold for mileage_quer; Decides if movement of the last cycles is implausible if mileage_axis is too small",
+         "public"    : true,
+         "default"   : 0.5
+      },
+      {
+         "id"        : 25,
+         "name"      : "hold_speed",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Speed limit below which a track is classified as held [m/s]",
+         "public"    : true,
+         "default"   : 1.5
+      },
+      {
+         "id"        : 26,
+         "name"      : "push_speed_front",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Speed limit below which a raw target may be assigned to an approaching track in the first row [m/s]",
+         "public"    : true,
+         "default"   : 1.5
+      },
+      {
+         "id"        : 27,
+         "name"      : "push_speed_within",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Speed limit below which a raw target can be assigned to an approaching track within the queue [m/s]",
+         "public"    : true,
+         "default"   : 2.8
+      },
+      {
+         "id"        : 31,
+         "name"      : "apriori_heading_diff_threshold_ego_lane_hist",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Threshold for the angular difference [rad] between the track orientation and the tangent gradient of the lane segment, up to which the heading is corrected",
+         "public"    : true,
+         "default"   : 0.872664630
+      },
+      {
+         "id"        : 32,
+         "name"      : "apriori_heading_diff_threshold_hypo_axes",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Threshold for the angular difference [rad] between track orientation and hypothesis axis, up to which the heading is corrected",
+         "public"    : true,
+         "default"   : 0.872664630
+      },
+      {
+         "id"        : 33,
+         "name"      : "apriori_heading_diff_threshold_spline",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Threshold for the angular difference [rad] between track orientation and tangent gradient from B-spline, up to which the heading is corrected",
+         "public"    : true,
+         "default"   : 0.261799395
+      },
+      {
+         "id"        : 34,
+         "name"      : "range_scale_factor_distance_uncertainty",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Scaling factor [1] for the range uncertainty of a difference value between track and target to which a target outside the trust interval is set (e.g. 0.7 times difference between track and target)",
+         "public"    : true,
+         "default"   : 1
+      },
+      {
+         "id"        : 35,
+         "name"      : "speed_scale_factor_distance_uncertainty",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Scaling factor [1] for the speed uncertainty of a difference value between track and target to which a target outside the trust interval is set (e.g. 0.7 times difference between track and target)",
+         "public"    : true,
+         "default"   : 1
+      },
+      {
+         "id"        : 36,
+         "name"      : "az_angle_scale_factor_distance_uncertainty",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Scaling factor [1] for the azimuth angle uncertainty of a difference value between track and target to which a target outside the trust interval is set (e.g. 0.7 times difference between track and target)",
+         "public"    : true,
+         "default"   : 1
+      },
+      {
+         "id"        : 37,
+         "name"      : "max_angle_diff_for_parallel_tracks",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "maximum angle difference [rad] up to which the tracks are assumed to move parallel",
+         "public"    : true,
+         "default"   : 0.34906585
+      },
+      {
+         "id"        : 38,
+         "name"      : "max_distance_between_neighbor_tracks_square",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "maximum distance square [sqm] up to which two tracks are considered 'close together' for the function 'TR_TRACK_calc_dep_between_tracks()'",
+         "public"    : true,
+         "default"   : 625
+      },
+      {
+         "id"        : 39,
+         "name"      : "max_heading_diff_for_heading_correction",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "maximum orientation difference [rad], up to which the orientation of the tracks is performed using the orientation of other tracks",
+         "public"    : true,
+         "default"   : 0.34906585
+      },
+      {
+         "id"        : 40,
+         "name"      : "max_along_dist_for_heading_correction",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "maximum distance [m] in longitudinal direction up to which the orientation of the tracks is performed based on the orientation of other tracks",
+         "public"    : true,
+         "default"   : 10
+      },
+      {
+         "id"        : 41,
+         "name"      : "max_cross_dist_for_heading_correction",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "maximum distance [m] in transverse direction up to which the orientation of the tracks is performed based on the orientation of other tracks",
+         "public"    : true,
+         "default"   : 7
+      },
+      {
+         "id"        : 42,
+         "name"      : "max_speed_diff_for_heading_correction",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "maximum speed difference [m/s], up to which the orientation of the tracks is performed based on the orientation of other tracks",
+         "public"    : true,
+         "default"   : 10
+      },
+      {
+         "id"        : 43,
+         "name"      : "max_cross_dist_for_side_neighbor",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "maximum transverse distance [m] between the outer edges of two tracks, up to which they are detected as moving side by side",
+         "public"    : true,
+         "default"   : 4
+      },
+      {
+         "id"        : 44,
+         "name"      : "max_along_dist_for_front_neighbor",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "maximum longitudinal distance [m] between the outer edges of two tracks, up to which they are detected as moving in front of each other",
+         "public"    : true,
+         "default"   : 25
+      },
+      {
+         "id"        : 45,
+         "name"      : "exclusion_threshold",
+         "type"      : "u32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Number of cycles that a track may exceed the speed of an object class before the respective exclusion flag is set",
+         "public"    : true,
+         "default"   : 9
+      },
+      {
+         "id"        : 46,
+         "name"      : "min_curve_radius_inv",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Inverse of the minimum curve radius of a track [1/m]",
+         "public"    : true,
+         "default"   : 0.33333
+      },
+      {
+         "id"        : 47,
+         "name"      : "max_range_for_stat_target",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Maximum Range [m], up to which stationary targets are considered in the tracking",
+         "public"    : true,
+         "default"   : 1.0e9
+      },
+      {
+         "id"        : 48,
+         "name"      : "min_total_score_value",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Minimum total score value [1] to which the value can decrease",
+         "public"    : true,
+         "default"   : -10
+      },
+      {
+         "id"        : 49,
+         "name"      : "min_sensor_score_value",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Minimum score value for the individual sensors [1], to which the values can sink with suitable targets (minimum reward)",
+         "public"    : true,
+         "default"   : 0
+      },
+      {
+         "id"        : 54,
+         "name"      : "max_range_for_transmit_stat_object",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Maximum distance between sensor and object [m], up to which stationary objects should be output. '-1' -> all stationary objects are output. See also 's_track_par.f_speed_threshold_for_stat_object'.",
+         "public"    : true,
+         "default"   : -1
+      },
+      {
+         "id"        : 55,
+         "name"      : "speed_threshold_for_stat_object",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Speed threshold [m/s] for stationary objects; the object has a speed lower than 'f_speed_threshold_for_stat_object', it is assumed to be stationary. See also 's_track_par.f_max_range_for_transmit_stat_object'.",
+         "public"    : true,
+         "default"   : 0.556
+      },
+      {
+         "id"        : 56,
+         "name"      : "time_to_leave_area",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "If a target moves out of the detection area at a certain speed in this time span, it cannot open a track [s]",
+         "public"    : true,
+         "default"   : 1
+      },
+      {
+         "id"        : 57,
+         "name"      : "speed_gate_mirrored_track",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Velocity gate for checking whether a target has been created by reflection from stationary objects [m/s]",
+         "public"    : true,
+         "default"   : 1.5
+      },
+      {
+         "id"        : 59,
+         "name"      : "angle_gate_mirrored_track",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Angular gate for checking whether a target is created by reflection from stationary objects [RAD]",
+         "public"    : true,
+         "default"   : 0.26179939
+      },
+      {
+         "id"        : 60,
+         "name"      : "min_ego_speed_use_apriori_heading_ego_vehicle",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Minimum ego speed [m/s] from which the tracks in the side area should be aligned with the ego vehicle",
+         "public"    : true,
+         "default"   : 8.33
+      },
+      {
+         "id"        : 61,
+         "name"      : "min_speed_use_apriori_heading_ego_vehicle",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Minimum track speed [m/s] from which the tracks in the side area are to be aligned with the ego vehicle",
+         "public"    : true,
+         "default"   : 8.33
+      },
+      {
+         "id"        : 62,
+         "name"      : "max_x_pos_use_apriori_heading_ego_vehicle",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Maximum x-position [m] (absolute value) up to which the tracks in the side area should be aligned to the ego vehicle",
+         "public"    : true,
+         "default"   : 10
+      },
+      {
+         "id"        : 63,
+         "name"      : "max_y_pos_use_apriori_heading_ego_vehicle",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Maximum y-position [m] (absolute value) up to which the tracks in the side area should be aligned to the ego vehicle",
+         "public"    : true,
+         "default"   : 12
+      },
+      {
+         "id"        : 64,
+         "name"      : "max_track_heading_use_apriori_heading_ego_vehicle",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Maximum heading [rad] (absolute value) up to which the tracks in the side area should be aligned to the ego vehicle",
+         "public"    : true,
+         "default"   : 0.78539816
+      },
+      {
+         "id"        : 65,
+         "name"      : "low_traffic_inconsideration",
+         "type"      : "u32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Switches the widened gates on/off at low traffic density",
+         "public"    : true,
+         "default"   : 1
+      },
+      {
+         "id"        : 66,
+         "name"      : "speed_gate_range_kalman",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Factor for the distance condition of the speedgate in the association for updating the state vector",
+         "public"    : true,
+         "default"   : 0.4
+      },
+      {
+         "id"        : 67,
+         "name"      : "speed_gate_length_estimation",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Factor for the speedgate in the association for the length estimation",
+         "public"    : true,
+         "default"   : 1
+      },
+      {
+         "id"        : 68,
+         "name"      : "track_transmit_tracks",
+         "type"      : "u32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Bit field - Track type dependent flags that decide whether tracks are to be sent. Bit 0 == ( 1 << POINT_TRACK ) : Point-Tracks; Bit 1 == ( 1 << VEHICLE_TRACK ) : Vehicle-Tracks; Bit 2 == ( 1 << GUARDRAIL_TRACK ) : Guardrail-Tracks",
+         "public"    : true,
+         "default"   : 7
+      },
+      {
+         "id"        : 69,
+         "name"      : "distance_threshold_to_spline",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Threshold for the distance between track and B-spline, up to which the heading is corrected",
+         "public"    : true,
+         "default"   : 15
+      },
+      {
+         "id"        : 70,
+         "name"      : "sigma_heading_spline",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Uncertainty of the spline [Rad2]",
+         "public"    : true,
+         "default"   : 0.00761543494
+      },
+      {
+         "id"        : 71,
+         "name"      : "sigma_heading_radial",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Uncertainty of track orientation radial to the sensor [Rad2]",
+         "public"    : true,
+         "default"   : 0.121846959
+      },
+      {
+         "id"        : 72,
+         "name"      : "max_distance_between_track_and_guardrail_square",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "maximum distance square [sqm], up to which a track is considered 'close to' the guardrail, for the function 'TR_TRACK_calc_dep_between_tracks()'",
+         "public"    : true,
+         "default"   : 100
+      },
+      {
+         "id"        : 73,
+         "name"      : "target_prio_measurement_line_x",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Distance [m] to the measurement line in x-direction, at which e.g. a photo of the vehicle is to be taken (MobileSpeedEnforcement), is only relevant for TARGET_PRIORITIZATION == TARGET_PRIORITIZATION_MIN_APPROACHING_TIME_TO_MEASUREMENT_LINE",
+         "public"    : true,
+         "default"   : 22
+      },
+      {
+         "id"        : 74,
+         "name"      : "min_speed_for_confirmed",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "The minimum speed [m/s] a track must reach to be considered confirmed. Criterion is deactivated with 0",
+         "public"    : true,
+         "default"   : 0.55
+      },
+      {
+         "id"        : 75,
+         "name"      : "min_sensor_score_value_no_match",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Minimum score value for the individual sensors [1], to which the values can fall without a suitable target (maximum punishment)",
+         "public"    : true,
+         "default"   : -1.0e9
+      },
+      {
+         "id"        : 76,
+         "name"      : "max_truck_speed",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : "true",
+         "comment"   : "Maximum speed [m/s] of a truck",
+         "public"    : true,
+         "default"   : 31.944
+      },
+      {
+         "id"        : 77,
+         "name"      : "bikped_range_gate_factor",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Factor for the distance gate on foot/cycle path [1]",
+         "public"    : true,
+         "default"   : 1.2
+      },
+      {
+         "id"        : 78,
+         "name"      : "safety_distance_active",
+         "type"      : "u32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Activate model for the safety distance[1]",
+         "public"    : true,
+         "default"   : 1
+      },
+      {
+         "id"        : 79,
+         "name"      : "max_pedestrian_speed",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : "true",
+         "comment"   : "Maximum speed [m/s] of a pedestrian",
+         "public"    : true,
+         "default"   : 2.778
+      },
+      {
+         "id"        : 80,
+         "name"      : "max_bicylce_speed",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : "true",
+         "comment"   : "Maximum speed [m/s] of a bicycle",
+         "public"    : true,
+         "default"   : 9.167
+      },
+      {
+         "id"        : 81,
+         "name"      : "distance_threshold_for_bicycle_to_spline",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Maximum distance [m] that a track may have to a bicycle spline",
+         "public"    : true,
+         "default"   : 3.0
+      },
+      {
+         "id"        : 82,
+         "name"      : "nof_splines_to_init_multi_tracks",
+         "type"      : "u32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Maximum orientations into which tracks can be initialized by splines from a raw target",
+         "public"    : true,
+         "default"   : 3
+      },
+      {
+         "id"        : 83,
+         "name"      : "init_distance_threshold_to_spline",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "[m] Threshold for the distance between track and B-spline below which a track is opened in spline direction",
+         "public"    : true,
+         "default"   : 10
+      },
+      {
+         "id"        : 84,
+         "name"      : "time_to_predict_back_for_init_check",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "time [s] which is predicted back to test a past condition",
+         "public"    : true,
+         "default"   : 2
+      },
+      {
+         "id"        : 85,
+         "name"      : "time_to_predict_forward_for_init_check",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "time [s] which is pre-predicted to test a new state",
+         "public"    : true,
+         "default"   : 2
+      },
+      {
+         "id"        : 86,
+         "name"      : "max_pd_at_prediction_for_init",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Maximum detection probability that may be present at the back predicted location to open a track",
+         "public"    : true,
+         "default"   : 0.1
+      },
+      {
+         "id"        : 87,
+         "name"      : "safety_end_dist",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Safety distance at a speed of f32_safety_end_speed(parameter A214 56) [m]",
+         "public"    : true,
+         "default"   : 84.8
+      },
+      {
+         "id"        : 88,
+         "name"      : "safety_init_dist",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Safety distance at standstill [m]",
+         "public"    : true,
+         "default"   : 1.25
+      },
+      {
+         "id"        : 89,
+         "name"      : "safety_dist_between",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Safety distance at a speed of f32_safety_speed_between(parameter A214 55) [m]",
+         "public"    : true,
+         "default"   : 7
+      },
+      {
+         "id"        : 90,
+         "name"      : "safety_speed_between",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Speed at which the safety distance of f32_safety_dist_between (parameter A214 54) applies [m/s]",
+         "public"    : true,
+         "default"   : 10
+      },
+      {
+         "id"        : 91,
+         "name"      : "safety_end_speed",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Speed at which the safety distance of f32_safety_end_dist (parameter A214 52) applies [m/s]",
+         "public"    : true,
+         "default"   : 100
+      },
+      {
+         "id"        : 92,
+         "name"      : "distance_to_check_beam_leaving",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Pre-predicted distance to check whether the beam is left there [m]",
+         "public"    : true,
+         "default"   : 10
+      },
+      {
+         "id"        : 93,
+         "name"      : "pd_while_beam_leaving",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Pd limit, below which it is assumed that the track leaves the beam in the distance [1]",
+         "public"    : true,
+         "default"   : 0.3
+      },
+      {
+         "id"        : 94,
+         "name"      : "min_age_speed_gate_factor",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Speed gate factor for track age < u32_min_age_for_usage [1]",
+         "public"    : true,
+         "default"   : 1.0
+      },
+      {
+         "id"        : 95,
+         "name"      : "max_heading_mirrored_track",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "max. heading angle for checking whether a target was created by reflection on stationary objects [deg]",
+         "public"    : true,
+         "default"   : 20.0
+      },
+      {
+         "id"        : 96,
+         "name"      : "zpos_lowpass_filter_constant",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Filter constant of the low-pass filter for estimating the Z position of the reflection point of a track",
+         "public"    : true,
+         "default"   : 0.5
+      }
+   ]
+}

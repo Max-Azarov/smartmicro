@@ -1,0 +1,18 @@
+{
+   "format_version_major"  : 1,
+   "format_version_minor"  : 0,
+   "format_version_patch"  : 0,
+   "name"         : "tm_static_data_export_status",
+   "section"      : 2200,
+   "comment"      : "Static data export status information",
+   "status"       : [
+      {
+         "id"        : 0,
+         "name"      : "nof_nvm_tables",
+         "comment"   : "Number of tables to be transmitted",
+         "access"    : "r",
+         "public"    : true,
+         "type"      : "u32"
+      }    
+   ]
+}

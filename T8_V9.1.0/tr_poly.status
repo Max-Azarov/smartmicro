@@ -1,0 +1,50 @@
+{
+   "format_version_major"  : 1,
+   "format_version_minor"  : 0,
+   "format_version_patch"  : 0,
+   "name"         : "tr_poly",
+   "section"      : 307,
+   "comment"      : "Status of polygon module.",
+   "status"       : [
+      {
+         "id"        : 0,
+         "name"      : "polygon_version",
+         "type"      : "u32",
+         "access"    : "r",
+         "comment"   : "version number for the polygon parameter and polygon status",
+         "public"    : true
+      },
+      {
+         "id"        : 1,
+         "name"      : "max_nof_polygons",
+         "type"      : "u32",
+         "access"    : "r",
+         "comment"   : "max number of possible polygons",
+         "public"    : true
+      },
+      {
+         "id"        : 2,
+         "name"      : "max_nof_lines",
+         "type"      : "u32",
+         "access"    : "r",
+         "comment"   : "max number of possible lines/points for each polygon",
+         "public"    : true
+      },
+      {
+         "id"        : 3,
+         "name"      : "polygon_0_7_status",
+         "type"      : "u32",
+         "access"    : "r",
+         "comment"   : "polygon status of the polygons 0 - 7, bit field (4 bits for each polygon): 0x0=inactive, 0x1=invalid, 0x2=temporarily inactive, 0xF=active",
+         "public"    : true
+      },
+      {
+         "id"        : 4,
+         "name"      : "polygon_8_15_status",
+         "type"      : "u32",
+         "access"    : "r",
+         "comment"   : "polygon status of the polygons 8 - 15, bit field (4 bits for each polygon): 0x0=inactive, 0x1=invalid, 0x2=temporarily inactive, 0xF=active",
+         "public"    : true
+      }
+   ]
+}

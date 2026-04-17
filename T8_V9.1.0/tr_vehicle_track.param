@@ -1,0 +1,822 @@
+{
+   "format_version_major"  : 1,
+   "format_version_minor"  : 0,
+   "format_version_patch"  : 0,
+   "name"         : "tr_vehicle_track",
+   "section"      : 214,
+   "comment"      : "Parameters for object tracking.",
+   "parameters"   : [
+      {
+         "id"        : 0,
+         "name"      : "max_heading_variance",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Maximum variance of the direction vector when initialize [1]",
+         "public"    : true,
+         "default"   : 0.174532920
+      },
+      {
+         "id"        : 1,
+         "name"      : "min_turn_radius",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Minimum turning radius [m]",
+         "public"    : true,
+         "default"   : 10.0
+      },
+      {
+         "id"        : 2,
+         "name"      : "max_vehicle_width",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Maximum width [m]",
+         "public"    : true,
+         "default"   : 3.0
+      },
+      {
+         "id"        : 3,
+         "name"      : "car_width",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Width car [m]",
+         "public"    : true,
+         "default"   : 1.9
+      },
+      {
+         "id"        : 4,
+         "name"      : "truck_width",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Width truck [m]",
+         "public"    : true,
+         "default"   : 2.55
+      },
+      {
+         "id"        : 5,
+         "name"      : "car_length",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Length car [m]",
+         "public"    : true,
+         "default"   : 4.5
+      },
+      {
+         "id"        : 6,
+         "name"      : "max_car_length",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Maximum length [m]",
+         "public"    : true,
+         "default"   : 8.5
+      },
+      {
+         "id"        : 7,
+         "name"      : "max_truck_length",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Maximum length truck [m]",
+         "public"    : true,
+         "default"   : 22
+      },
+      {
+         "id"        : 9,
+         "name"      : "property",
+         "type"      : "u32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Control flags for vehicle tracks [1], bit field, handles see group_TR_VT_PAR_control",
+         "public"    : true,
+         "default"   : 4
+      },
+      {
+         "id"        : 10,
+         "name"      : "rim_ref_speed_factor",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Factor for speed gate rim reflections: Comparison with ego speed [1]",
+         "public"    : true,
+         "default"   : 0.5
+      },
+      {
+         "id"        : 11,
+         "name"      : "rim_ref_max_range",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Maximum distance at which rim reflections can occur [m]",
+         "public"    : true,
+         "default"   : 11.0
+      },
+      {
+         "id"        : 12,
+         "name"      : "rim_ref_max_range_gate",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Max. distance of a target from the (assumed) object edges [m]",
+         "public"    : true,
+         "default"   : 0.5
+      },
+      {
+         "id"        : 13,
+         "name"      : "rim_ref_min_speed",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Minimum speed for rim reflections [m/s]",
+         "public"    : true,
+         "default"   : 3.0
+      },
+      {
+         "id"        : 14,
+         "name"      : "output_position",
+         "type"      : "u32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "Select output position of the track, allowed values see group_FR_basicTypes_h_vehicle_trk_reference_point_handles [1]",
+         "public"    : true,
+         "default"   : 3
+      },
+      {
+         "id"        : 15,
+         "name"      : "vrad_gate",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Maximum difference in radial velocity between the object and the target, so that this is taken into account in the extended association for length estimation [m/s]",
+         "public"    : true,
+         "default"   : 1.5
+      },
+      {
+         "id"        : 16,
+         "name"      : "noinit_area_lscale_factor",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Factor determines the size of the area in longitudinal extension from which raw targets may not initialize new tracks. If this area maps the contour of the vehicle, then the factor must be 1.0",
+         "public"    : true,
+         "default"   : 1.2
+      },
+      {
+         "id"        : 17,
+         "name"      : "noinit_area_tscale_factor",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Factor determines the size of the area in transverse extension from which raw targets may not initialize new tracks. If this area maps the contour of the vehicle, then the factor must be 1.0",
+         "public"    : true,
+         "default"   : 2.0
+      },
+      {
+         "id"        : 18,
+         "name"      : "max_rcs_for_rim_reflection",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Maximum RCS for one rim reflection; targets with higher RCS probably come directly from the vehicle",
+         "public"    : true,
+         "default"   : 4.0
+      },
+      {
+         "id"        : 19,
+         "name"      : "gap_threshold",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Decision threshold whether the bin can count to a gap [1]",
+         "public"    : true,
+         "default"   : 0.0
+      },
+      {
+         "id"        : 20,
+         "name"      : "winsize",
+         "type"      : "u32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Length of the window for smoothing the histogram [1]",
+         "public"    : true,
+         "default"   : 1
+      },
+      {
+         "id"        : 21,
+         "name"      : "gapsize",
+         "type"      : "u32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Minimum number of histogram bins that form a gap [1]",
+         "public"    : true,
+         "default"   : 8
+      },
+      {
+         "id"        : 23,
+         "name"      : "state_change_value_tentative_to_confirmed",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Threshold for the track state : SUSPENDED/TENTATIVE -> CONFIRMED",
+         "public"    : true,
+         "default"   : 0.3
+      },
+      {
+         "id"        : 24,
+         "name"      : "state_change_value_confirmed_to_tentative",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Threshold for the track state : CONFIRMED -> SUSPENDED/TENTATIVE",
+         "public"    : true,
+         "default"   : 0.15
+      },
+      {
+         "id"        : 25,
+         "name"      : "state_change_value_tentative_to_deleted",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Threshold for the track state : SUSPENDED/TENTATIVE -> DELETED",
+         "public"    : true,
+         "default"   : 0.05
+      },
+      {
+         "id"        : 26,
+         "name"      : "exclusion_length_for_init",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Restricted area in which no new tracks may be opened around a tentative track: factor for length",
+         "public"    : true,
+         "default"   : 0.5
+      },
+      {
+         "id"        : 27,
+         "name"      : "exclusion_width_for_init",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Restricted area in which no new tracks may be opened around a tentative track: factor for width",
+         "public"    : true,
+         "default"   : 0.5
+      },
+      {
+         "id"        : 28,
+         "name"      : "gate_long_factor",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Factor by which the rectangular gate is changed by one track in the longitudinal direction",
+         "public"    : true,
+         "default"   : 0.8
+      },
+      {
+         "id"        : 29,
+         "name"      : "gate_lat_factor",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Factor by which the rectangular gate is changed by one track in the transverse direction",
+         "public"    : true,
+         "default"   : 1.2
+      },
+      {
+         "id"        : 30,
+         "name"      : "max_lat_gate",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Max. expansion rectangular gate in transverse direction [m]",
+         "public"    : true,
+         "default"   : 12.0
+      },
+      {
+         "id"        : 31,
+         "name"      : "max_long_gate",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Max. expansion rectangular gate in longitudinal direction [m]",
+         "public"    : true,
+         "default"   : 15.0
+      },
+      {
+         "id"        : 32,
+         "name"      : "gap_limit",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Factor for determining the gap threshold in the histogram [1]",
+         "public"    : true,
+         "default"   : 0.1
+      },
+      {
+         "id"        : 33,
+         "name"      : "max_hits_to_fix_edge",
+         "type"      : "u32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Number of hits per bin of length estimation to fix the lower edge [1]",
+         "public"    : true,
+         "default"   : 20
+      },
+      {
+         "id"        : 34,
+         "name"      : "dist_to_fix_edge",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Offset to determine from when an edge is considered fixed [m]; valid for 100kmh... is changed linearly depending on the speed",
+         "public"    : true,
+         "default"   : 25.0
+      },
+      {
+         "id"        : 35,
+         "name"      : "hits_to_extend_gate",
+         "type"      : "u32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Number of hits per bin up to which the longitudinal gate can be extended [1]",
+         "public"    : true,
+         "default"   : 10
+      },
+      {
+         "id"        : 36,
+         "name"      : "min_age_to_fix_edge",
+         "type"      : "u32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Minimum age of the track from which the edge can be fixed [1]",
+         "public"    : true,
+         "default"   : 6
+      },
+      {
+         "id"        : 37,
+         "name"      : "slow_obj_max_speed",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Maximum target speed [m/s], up to which a new track with the length ...f_slow_obj_car_length is initialized",
+         "public"    : true,
+         "default"   : 0
+      },
+      {
+         "id"        : 38,
+         "name"      : "slow_obj_car_length",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Vehicle track length [m], with which a slow track is initialized, see ...f_slow_obj_car_length",
+         "public"    : true,
+         "default"   : 4.5
+      },
+      {
+         "id"        : 39,
+         "name"      : "sensor_can_fix_edge_u16front_u16back",
+         "type"      : "u32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Bit field [1] indicates which sensors may fix the front / back of the track, upper 16 bit : front, lower 16 bit : back",
+         "public"    : true,
+         "default"   : 4294967295
+      },
+      {
+         "id"        : 40,
+         "name"      : "min_speed_for_histogram_update",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Minimum speed [m/s] of the track from which the length histogram may be updated",
+         "public"    : true,
+         "default"   : 5.0
+      },
+      {
+         "id"        : 41,
+         "name"      : "ext_speed_gate_factor",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Modification of the speed gate used in the extended comb association. Is relevant for the separability of tracking",
+         "public"    : true,
+         "default"   : 1.0
+      },
+      {
+         "id"        : 42,
+         "name"      : "max_bin_value",
+         "type"      : "u32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Limitation of the maximum bin value included in the length estimation [1]",
+         "public"    : true,
+         "default"   : 30
+      },
+      {
+         "id"        : 43,
+         "name"      : "vrad_lower_gate",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Minimum difference in radial velocity between object and target, so that the target is considered in the extended association for length estimation [m/s]",
+         "public"    : true,
+         "default"   : 0.15
+      },
+      {
+         "id"        : 44,
+         "name"      : "sensor_out_expected_hitpoint",
+         "type"      : "u32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "ID of the sensor for which the expected reflection point is used for output or polygon membership [1], attention: VT_REF_POINT_EXPECTED_HITPOINT must be set for u32_output_position or u32_ref_point_for_poly_usage",
+         "public"    : true,
+         "default"   : 0
+      },
+      {
+         "id"        : 45,
+         "name"      : "calc_expected_hitpoint",
+         "type"      : "u32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Determine whether an expectation value should be calculated for each sensor",
+         "public"    : true,
+         "default"   : 1
+      },
+      {
+         "id"        : 46,
+         "name"      : "noinit_area_speed_lscale_factor",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Factor [1] determines the speed influence on the size of the area in longitudinal extension from which no new tracks may be initialized.",
+         "public"    : true,
+         "default"   : 0.16
+      },
+      {
+         "id"        : 47,
+         "name"      : "enable_range_speed_depended_gating",
+         "type"      : "u32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Activation/deactivation of distance- and speed-dependent manipulation of the gates",
+         "public"    : true,
+         "default"   : 1
+      },
+      {
+         "id"        : 48,
+         "name"      : "modify_speed_for_slow_track_direction",
+         "type"      : "u32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "If a track moves slower than x kmh its speed !! is set to a fixed value for the output !! to better display the heading (Vx and Vy)",
+         "public"    : true,
+         "default"   : 0
+      },
+      {
+         "id"        : 49,
+         "name"      : "ref_point_for_poly_usage",
+         "type"      : "u32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Select the reference point of a Vehicle Track (center, front, ...) to evaluate the polygon membership, for permitted values see group_FR_basicTypes_h_vehicle_trk_reference_point_handles [1]",
+         "public"    : true,
+         "default"   : 0
+      },
+      {
+         "id"        : 50,
+         "name"      : "bikped_lane_length",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "VehicleTrack length [m], with which a track on a foot/bicycle path is initialized",
+         "public"    : true,
+         "default"   : 2.0
+      },
+      {
+         "id"        : 51,
+         "name"      : "bikped_max_lat_gate",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Maximum one-sided lateral extension of the rough gate for tracks on a foot/bicycle path [m]",
+         "public"    : true,
+         "default"   : 4.0
+      },
+      {
+         "id"        : 52,
+         "name"      : "max_dist_protection_zone",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Lateral distance in which no further track is opened next to a track driving in a curve [m]",
+         "public"    : true,
+         "default"   : 5.0
+      },
+      {
+         "id"        : 53,
+         "name"      : "min_r_length_asso",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : false,
+         "comment"   : "Minimum curve radius for the association of targets in the length estimation [m]",
+         "public"    : true,
+         "default"   : 100.0
+      },
+      {
+         "id"        : 54,
+         "name"      : "output_position_on_spline",
+         "type"      : "u32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "If this parameter is > 0, the position of the track on the intended spline is output",
+         "public"    : true,
+         "default"   : 1
+      },
+      {
+         "id"        : 55,
+         "name"      : "do_not_change_vehicle_length_through_hist",
+         "type"      : "u32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "If this parameter is > 0, the extension of a track is prevented (which would otherwise be performed when updating the length histogram)",
+         "public"    : true,
+         "min"       : 0,
+         "max"       : 1,
+         "default"   : 0
+      },
+      {
+         "id"        : 56,
+         "name"      : "max_dist_for_output_on_spline",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "Distance [m] over which a track is output at its actual position and not on the spline",
+         "public"    : true,
+         "default"   : 1.8
+      },
+      {
+         "id"        : 57,
+         "name"      : "length_class_0",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "Object length of the class 0 [1], class 0: Bicycle",
+         "public"    : true,
+         "default"   : 1.6
+      },
+      {
+         "id"        : 58,
+         "name"      : "length_class_1",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "Object length of the class 1 [1], class 1: Bike",
+         "public"    : true,
+         "default"   : 2.6
+      },
+      {
+         "id"        : 59,
+         "name"      : "length_class_2",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "Object length of the class 2 [1], class 2: Car",
+         "public"    : true,
+         "default"   : 4.6
+      },
+      {
+         "id"        : 60,
+         "name"      : "length_class_3",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "Object length of the class 3 [1], class 3: Delivery",
+         "public"    : true,
+         "default"   : 5.6
+      },
+      {
+         "id"        : 61,
+         "name"      : "length_class_4",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "Object length of the class 4 [1], class 4: Pedestrian",
+         "public"    : true,
+         "default"   : 1.0
+      },
+      {
+         "id"        : 62,
+         "name"      : "length_class_5",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "Object length of the class 5 [1], class 5: Truck, long",
+         "public"    : true,
+         "default"   : 14.0
+      },
+      {
+         "id"        : 63,
+         "name"      : "length_class_6",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "Object length of the class 6 [1], class 6: Truck, short",
+         "public"    : true,
+         "default"   : 9.0
+      },
+      {
+         "id"        : 64,
+         "name"      : "length_class_7",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "Object length of the class 7 [1], class 7: Dummy",
+         "public"    : true,
+         "default"   : 0.0
+      },
+      {
+         "id"        : 65,
+         "name"      : "length_class_8",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "Object length of the class 8 [1], class 8: Dummy",
+         "public"    : true,
+         "default"   : 0.0
+      },
+      {
+         "id"        : 66,
+         "name"      : "length_class_9",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "Object length of the class 9 [1], class 9: Dummy",
+         "public"    : true,
+         "default"   : 0.0
+      },
+      {
+         "id"        : 67,
+         "name"      : "class_based_on_length",
+         "type"      : "u32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "Object class is determined from the estimated object length, active(1)/inactive(0), overwrites RF classification",
+         "public"    : true,
+         "default"   : 0
+      },
+      {
+         "id"        : 68,
+         "name"      : "class_based_on_length_max_speed_for_pedestrian",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "When using the class based on length feature this value determines the max speed of an object to be a pedestrian. Value in [m/s].",
+         "public"    : true,
+         "default"   : 2.8
+      },
+      {
+         "id"        : 69,
+         "name"      : "class_based_on_length_min_vdiff_sigma",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "When using the class based on length feature this value determines the minimum vdiff sigma value of an object to be a pedestrian. Value in [m/s].",
+         "public"    : true,
+         "default"   : 0.12
+      },
+      {
+         "id"        : 70,
+         "name"      : "class_based_on_length_decision_time_constant",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "[s] Time constant of the low pass filter that filters the decision for pedestrian or not pedestrian.",
+         "public"    : true,
+         "default"   : 3.0
+      },
+      {
+         "id"        : 71,
+         "name"      : "truck_ghost_control",
+         "type"      : "u32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "Control for truck ghost handling, [0: disabled, 1: Back case enabled, 2: Back and side cases enabled]",
+         "public"    : true,
+         "default"   : 0
+      },
+      {
+         "id"        : 72,
+         "name"      : "truck_ghost_min_speed",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "Minimum speed for tracks in truck ghost handling [m/s]",
+         "public"    : true,
+         "default"   : 21.0
+      },
+      {
+         "id"        : 73,
+         "name"      : "truck_ghost_max_heading",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "Heading threshold for tracks in truck ghost handling [rad]",
+         "public"    : true,
+         "default"   : 0.0
+      },
+      {
+         "id"        : 74,
+         "name"      : "truck_ghost_max_diff_speed",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "Maximum speed difference between main and follower track in truck ghost handling [m/s]",
+         "public"    : true,
+         "default"   : 0.3
+      },
+      {
+         "id"        : 75,
+         "name"      : "truck_ghost_max_diff_heading",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "Maximum heading difference between main and follower track in truck ghost handling [rad]",
+         "public"    : true,
+         "default"   : 0.1745
+      },
+      {
+         "id"        : 76,
+         "name"      : "truck_ghost_min_dist_achse",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "Minimum longitudinal distance between main and follower track in truck ghost handling [m]",
+         "public"    : true,
+         "default"   : 0.0
+      },
+      {
+         "id"        : 77,
+         "name"      : "truck_ghost_max_dist_achse",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "Maximum longitudinal distance between main and follower track in truck ghost handling [m]",
+         "public"    : true,
+         "default"   : 25.0
+      },
+      {
+         "id"        : 78,
+         "name"      : "truck_ghost_max_dist_quer",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "Maximum transversal distance between main and follower track in truck ghost handling [m]",
+         "public"    : true,
+         "default"   : 10.0
+      },
+      {
+         "id"        : 79,
+         "name"      : "truck_ghost_side_main_min_d_spline",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "Minimum distance between main track and spline in truck ghost handling, transversal case [m]",
+         "public"    : true,
+         "default"   : 10.0
+      },
+      {
+         "id"        : 80,
+         "name"      : "truck_ghost_side_foll_max_d_spline",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "Maximum distance between follower track and spline in truck ghost handling, transversal case [m]",
+         "public"    : true,
+         "default"   : 3.0
+      },
+      {
+         "id"        : 81,
+         "name"      : "truck_ghost_side_min_dist_quer",
+         "type"      : "f32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "Minimum transversal distance between main and follower track in truck ghost handling, transversal case [m]",
+         "public"    : true,
+         "default"   : 7.0
+      },
+      {
+         "id"        : 82,
+         "name"      : "truck_ghost_direction",
+         "type"      : "u32",
+         "access"    : "rw",
+         "save"      : true,
+         "comment"   : "Traffic direction for truck ghost handling, [0: approaching, 1: receding, 2: bidirectional]",
+         "public"    : true,
+         "default"   : 0
+      }
+   ]
+}

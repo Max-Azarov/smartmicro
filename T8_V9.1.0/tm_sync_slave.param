@@ -1,0 +1,118 @@
+{
+   "format_version_major"  : 1,
+   "format_version_minor"  : 0,
+   "format_version_patch"  : 0,
+   "name"         : "tm_sync_slave",
+   "section"      : 2022,
+   "comment"      : "sync slave parameters",
+   "parameters"   : [
+      {
+         "id"      : 1,
+         "name"    : "sync_slave_id",
+         "type"    : "u8",
+         "min"     : 0,
+         "max"     : 7,
+         "default" : 0,
+         "comment" : "Synchronization slave identifier.",
+         "access"  : "rw",
+         "save"    : true
+      },
+      {
+         "id"      : 2,
+         "name"    : "sync_group_id",
+         "type"    : "u8",
+         "min"     : 0,
+         "max"     : 7,
+         "default" : 0,
+         "comment" : "Synchronization group identifier.",
+         "access"  : "rw",
+         "save"    : true
+      },
+      {
+         "id"      : 3,
+         "name"    : "radar_start_delay_us",
+         "type"    : "u32",
+         "default" : 0,
+         "comment" : "Delay in [us] applied only on hybrid device when radar start is signaled by API call.",
+         "access"  : "rw",
+         "save"    : true
+      },
+      {
+         "id"      : 4,
+         "name"    : "sync_operation_mode",
+         "type"    : "u8",
+         "min"     : 0,
+         "max"     : 2,
+         "default" : 0,
+         "comment" : "Select the sync mode at runtime: 0=off, 1=RadarStartSync, 2=RadarStartSync + WavefromConfigSync.",
+         "access"  : "rw",
+         "save"    : true
+      },
+      {
+         "id"      : 5,
+         "name"    : "hybrid",
+         "type"    : "u8",
+         "min"     : 0,
+         "max"     : 1,
+         "default" : 0,
+         "comment" : "Slave is in hybrid mode (Master + Slave): 0=no, 1=yes.",
+         "access"  : "rw",
+         "save"    : true
+      },
+      {
+         "id"      : 6,
+         "name"    : "time_sync_active",
+         "type"    : "u8",
+         "min"     : 0,
+         "max"     : 1,
+         "default" : 0,
+         "comment" : "Time sync is active: 0=no, 1=yes",
+         "access"  : "rw",
+         "save"    : true
+      },
+      {
+         "id"      : 7,
+         "name"    : "ptp_async_response",
+         "type"    : "u8",
+         "min"     : 0,
+         "max"     : 1,
+         "default" : 1,
+         "comment" : "PTP requests are handled asynchronous to radar cycle.",
+         "access"  : "rw",
+         "save"    : true
+      },
+      {
+         "id"      : 8,
+         "name"    : "serialization",
+         "type"    : "u8",
+         "min"     : 0,
+         "max"     : 1,
+         "default" : 0,
+         "comment" : "message serialization: 0= can_based, 1= port_based.",
+         "access"  : "rw",
+         "save"    : true
+      },
+      {
+         "id"      : 9,
+         "name"    : "sync_interface",
+         "type"    : "u8",
+         "min"     : 0,
+         "max"     : 2,
+         "default" : 0,
+         "comment" : "the used interface for can_based sync messages: 0= rs485, 1= can, 2= ethernet .",
+         "access"  : "rw",
+         "save"    : true
+      },
+      {
+         "id"      : 10,
+         "name"    : "nof_time_sync_iterations",
+         "type"    : "u8",
+         "min"     : 1,
+         "max"     : 255,
+         "default" : 1,
+         "comment" : "Number of time sync iterations.This number shouldn't exceed the max supported iterations by the slave.",
+         "access"  : "rw",
+         "save"    : true
+      }  
+   ]
+}
